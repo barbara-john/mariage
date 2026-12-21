@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbara &amp; John · Juin 2027</title>
+<meta name="description" content="Barbara & John se marient les 23 et 24 juin 2027 sur la Côte d'Azur.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@200;300;400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, bohème et joyeux, rétro dessiné à la main
+   IDEA une lettre qu'on décachette, puis des pages de papeterie rayées aux bords ondulés
+   PICTURE l'enveloppe à sceau, les cadres gribouillés, les palmiers et pictos au trait
+   COLOUR crème #f5e3c8, rouge brique #c4421c, moutarde #e39c1f, bordeaux #8f1a2f, orange #f2861d, taupe #8c7464, olive #6b7444, bois #795044
+   TYPE Josefin Sans fin en capitales espacées (titres), Pinyon Script (accents), Cormorant Garamond (noms de lieux), Jost (texte)
+   LAYOUT colonne de 560px, bandes pleine largeur séparées par des vagues */
+:root{--ivory:#fbf1e1;--lin:#f5e3c8;--lin2:#ecd2ac;--terra:#c4421c;--terra2:#e39c1f;--bordeaux:#8f1a2f;--orange:#f2861d;--taupe:#8c7464;--olive:#6b7444;--olive2:#8a9161;--wood:#795044;--ink:#45362e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 'Jost',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
+.hand{font-family:'Josefin Sans',system-ui,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.16em;line-height:1.2}
+.script,.hero .hand.big,.env .land-sub,footer .hand,.done .hand{font-family:'Pinyon Script',cursive;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.1}
+.caps{font-family:'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.24em;font-weight:400}
+a{color:var(--terra)}
+.band{position:relative;padding-block:60px}
+.wave{display:block;width:100%;height:28px}
+.stripes{background:repeating-linear-gradient(90deg,var(--lin) 0 38px,#f4e8d6 38px 76px)}
+.stripes-terra{background:repeating-linear-gradient(90deg,var(--terra) 0 38px,var(--terra2) 38px 76px)}
+.fond{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#programme>.wrap{position:relative}
+#programme .htitle .hand{display:inline-block;background:var(--lin);padding:12px 26px 14px;border-radius:40px}
+#programme .blob{background:var(--bordeaux)}
+.htitle{text-align:center;margin-bottom:26px}
+.htitle .hand{font-size:clamp(24px,7vw,32px);color:var(--terra)}
+.htitle::after{content:'';display:block;width:150px;height:10px;margin:14px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 10'%3E%3Cpath d='M0 5h62M88 5h62' stroke='%23e39c1f' stroke-width='1'/%3E%3Cpath d='M75 1l4 4-4 4-4-4z' fill='%23e39c1f'/%3E%3C/svg%3E") center/150px 10px no-repeat}
+.htitle small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-top:8px}
+.pill{display:inline-block;border:1.5px solid currentColor;border-radius:30px;padding:8px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+
+/* ---- enveloppe ---- */
+.env{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s ease .6s,visibility 0s linear 1.4s}
+.env.open{opacity:0;visibility:hidden}
+.env .frame{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);pointer-events:none}
+.env .hand{font-size:clamp(36px,10vw,48px);color:var(--ink)}
+.envelope{position:relative;width:min(290px,74vw);aspect-ratio:3/2;margin:26px 0;perspective:900px}
+.envelope .back{position:absolute;inset:0;background:#f6ecdc;border-radius:4px;box-shadow:0 16px 28px -16px rgba(69,54,46,.55)}
+.envelope .front{position:absolute;inset:0;border-radius:4px;background:#f1e4cf;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.envelope .front::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#0000 48%,rgba(121,80,68,.12) 50%,#0000 52%),linear-gradient(20deg,#0000 48%,rgba(121,80,68,.12) 50%,#0000 52%)}
+.envelope .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#e9d8bf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:2}
+.env.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:56%;width:78px;height:78px;margin:-39px 0 0 -39px;z-index:3;transition:opacity .3s}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal img{position:absolute;left:50%;top:50%;width:46px;transform:translate(-50%,-50%);filter:brightness(0) invert(.92) sepia(.3)}
+.env.open .seal{opacity:0}
+.spark{position:absolute;color:var(--ivory)}
+.open-btn{background:none;border:0;font:400 13px 'Josefin Sans',sans-serif;color:var(--ink);cursor:pointer;letter-spacing:.2em;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+
+.land{position:relative;background:var(--lin);border-radius:26px;padding:40px 22px 38px;max-width:460px;width:100%;transition:transform .8s ease}
+.env.open .land{transform:translateY(-30px) scale(.97)}
+.land-logo{width:110px;display:block;margin:0 auto 22px}
+.land-names{font-family:'Josefin Sans',system-ui,sans-serif;font-weight:300;letter-spacing:.14em;font-size:clamp(28px,8.5vw,38px);line-height:1.1;text-transform:uppercase;color:var(--wood)}
+.land-names span{display:block;font:italic 500 .8em/1 'Cormorant Garamond',Georgia,serif;color:var(--olive);text-transform:none;letter-spacing:0;margin:0}
+.land-date{font-size:17px;margin-top:20px}
+.env .land-sub{font-size:34px;color:var(--terra);margin:36px 0 16px}
+.land .land-cd b{color:var(--ink)}
+.land .land-cd span{color:var(--taupe)}
+.land-btn{margin-top:36px;background:var(--terra);color:#fff;border:0;border-radius:40px;padding:13px 30px;font:400 13px 'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.22em;cursor:pointer;box-shadow:0 8px 16px -10px rgba(121,80,68,.8)}
+.land-btn:hover{background:var(--wood)}
+
+/* ---- barre ---- */
+.top{position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1.5px solid var(--lin2);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo img{height:48px;display:block}
+.menu-btn{background:none;border:1.5px solid var(--ink);border-radius:30px;padding:8px 16px 6px;font:400 11px 'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.22em;color:var(--ink);cursor:pointer}
+.menu{position:fixed;inset:0;z-index:30;background:var(--lin);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.menu a{font:500 30px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;color:var(--terra);text-decoration:none}
+.menu .close{position:absolute;top:16px;right:20px;font-size:34px;background:none;border:0;color:var(--ink);cursor:pointer}
+
+/* ---- accueil ---- */
+.hero{background:var(--lin);text-align:center;padding-block:34px 40px;position:relative;overflow:hidden}
+.hero .bsd{position:absolute;right:max(6vw,20px);top:12px;font-size:14px;color:var(--taupe)}
+.palm{position:absolute;color:var(--olive);opacity:.85;pointer-events:none}
+.palm.l{left:-30px;bottom:-10px;width:130px}
+.palm.r{right:-40px;bottom:-10px;width:140px;transform:scaleX(-1)}
+.hero .hand.big{font-size:clamp(44px,13vw,56px);color:var(--terra);display:inline-block}
+.names{margin:14px 0 8px;font-family:'Josefin Sans',system-ui,sans-serif;font-weight:300;font-size:clamp(32px,10vw,46px);line-height:1.1;color:var(--wood);text-transform:uppercase;letter-spacing:.14em}
+.names .and{display:block;font:italic 500 .8em/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:var(--olive);text-transform:none;margin:4px 0 -2px}
+.hero .date{font-size:20px;margin-top:16px}
+.hero .lieu{font:italic 500 22px 'Cormorant Garamond',Georgia,serif;color:var(--taupe)}
+.photoframe{position:relative;width:min(400px,100%);margin:24px auto 0}
+.photoframe img{display:block;width:100%;height:auto}
+
+/* ---- compte à rebours ---- */
+.olive{background:var(--olive);color:#f7efe2}
+.olive .htitle .hand{color:#f3e4cc}
+.olive .htitle small{color:#dfe2c8}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;gap:8px}
+.cd b{display:block;font:200 clamp(34px,10vw,44px)/1 'Josefin Sans',system-ui,sans-serif;font-variant-numeric:lining-nums;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font:400 9px 'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#e6e0c6}
+.cal{max-width:440px;margin:18px auto 0;color:#f3e4cc}
+.calitem{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;text-align:left}
+.calitem+.calitem{border-top:1px solid rgba(243,228,204,.3)}
+.calname{font:500 22px/1.1 'Cormorant Garamond',Georgia,serif}
+.calwhen{margin-top:4px;font:400 10px 'Josefin Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.callinks{flex:none;font:400 10px 'Josefin Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.callinks a{color:#f3e4cc;text-decoration:none;border-bottom:1px solid rgba(243,228,204,.6);padding-bottom:2px}
+.olive .pill{color:#f7efe2}
+
+/* ---- programme ---- */
+.blob{position:relative;background:var(--terra);color:#fbf1e5;padding:46px 24px 40px;border-radius:46% 54% 50% 50% / 8% 6% 7% 8%}
+.blob .squig{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);pointer-events:none}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px;text-align:center;position:relative}
+.tl svg{width:62px;height:62px;color:#fbf1e5;display:block;margin:0 auto 8px}
+.tl .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f6dccb}
+.tl .n{font:500 25px/1.1 'Cormorant Garamond',Georgia,serif}
+.tl .w{font-size:14px;color:#f6dccb}
+
+/* ---- lieux ---- */
+.places{display:grid;gap:26px}
+.place{position:relative;text-align:center;padding:34px 24px 30px;background:#fffaf2;border:1px solid var(--lin2);border-radius:4px;outline:1px solid var(--lin2);outline-offset:-7px}
+.squig{display:none}
+.place .ic{display:block;width:46px;height:46px;margin:0 auto 10px;color:var(--terra)}
+#programme .places{position:relative}
+.place .tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-weight:500}
+.place h3{margin:6px 0 2px;font:500 30px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--wood)}
+.place p{margin:0;color:var(--taupe);font-size:15px}
+.place .pill{font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:.2em;padding:9px 16px 7px}
+.place .go{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+
+/* ---- réponse ---- */
+.rsvp{background:var(--ivory);scroll-margin-top:62px}
+.rsvp .intro{text-align:center;margin:-14px 0 22px;color:var(--taupe);white-space:nowrap;font-size:clamp(10.5px,2.95vw,14px)}
+.card{background:#fff;border:1.5px solid var(--lin2);border-radius:18px;padding:24px 18px;position:relative}
+.stamp{position:absolute;right:16px;top:-26px;width:58px;transform:rotate(8deg)}
+label.f{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin-bottom:8px;color:var(--taupe)}
+input[type=text],textarea{width:100%;font:16px 'Jost',sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--lin2);background:var(--ivory);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.q{margin-top:20px}
+.q h4{margin:0;font:500 26px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--terra)}
+.q .sub{font-size:14px;color:var(--taupe);margin:2px 0 10px}
+.choice{display:grid;gap:8px}
+.choice button{text-align:left;font:400 15px 'Jost',sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid transparent;background:var(--lin);color:var(--ink);cursor:pointer}
+.choice button::before{content:"○ ";color:var(--taupe)}
+.choice button[aria-pressed=true]{background:var(--olive);color:#fff}
+.choice button[aria-pressed=true]::before{content:"● ";color:#fff}
+.choice button.no[aria-pressed=true]{background:var(--taupe)}
+.count{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px;padding:8px 4px}
+.noms{margin-top:10px}
+.noms label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);margin:12px 0 6px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--lin2);background:#fff;font-size:20px;color:var(--ink);cursor:pointer}
+.step output{width:34px;text-align:center;font:300 22px 'Josefin Sans',system-ui,sans-serif}
+.send{display:block;width:100%;margin-top:24px;padding:14px;border:0;border-radius:40px;background:var(--terra);color:#fff;font:400 13px 'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.22em;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.err{background:#f8e6dc;color:#8b2d14;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:15px}
+.done{text-align:center;padding:16px 4px}
+.done .hand{font-size:52px;color:var(--terra)}
+.done button{margin-top:14px;background:none;border:1.5px solid var(--terra);color:var(--terra);border-radius:30px;padding:10px 18px 8px;font:400 11px 'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.2em;cursor:pointer}
+
+footer{text-align:center;padding-block:30px calc(46px + env(safe-area-inset-bottom,0px));color:#fbf1e5}
+footer img{width:104px;filter:brightness(0) invert(.95) sepia(.25)}
+footer .hand{font-size:44px;margin-top:4px}
+footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f3d6c2}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.env,.envelope .flap{transition:none}}
+
+/* ---- une page par événement ---- */
+.evpage{position:relative;min-height:100svh;display:flex;align-items:center;padding:86px 0 40px;color:var(--ivory)}
+.evpage>.wrap{width:100%;position:relative}
+.evcard{background:var(--ivory);color:var(--ink);text-align:center;padding:46px 24px 34px;border-radius:4px;outline:1px solid var(--lin2);outline-offset:-9px;box-shadow:0 24px 40px -28px rgba(0,0,0,.45)}
+.evcard .ic.big{display:block;width:58px;height:58px;margin:0 auto 16px;color:var(--terra)}
+.evcard .bsd{position:absolute;right:22px;top:20px;font-size:13px;color:var(--taupe)}
+.evcard{position:relative}
+.kicker{font:400 12px 'Josefin Sans',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--olive)}
+.evnames{margin:16px 0 6px;font:300 clamp(26px,8vw,34px)/1.15 'Josefin Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wood)}
+.evnames span{display:block;font:italic 500 .8em/1 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--olive)}
+.evcard .script{font-size:clamp(26px,7.6vw,36px);color:var(--terra);margin:6px 0 4px}
+.orn{width:150px;height:10px;margin:14px auto 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 10'%3E%3Cpath d='M0 5h62M88 5h62' stroke='%23e39c1f' stroke-width='1'/%3E%3Cpath d='M75 1l4 4-4 4-4-4z' fill='%23e39c1f'/%3E%3C/svg%3E") center/150px 10px no-repeat}
+.evcard .l{margin:2px 0;font:italic 500 21px/1.35 'Cormorant Garamond',Georgia,serif}
+.evcard .l b{font-style:normal;font-weight:600}
+.evcard .l.small{font:400 14px/1.5 'Jost',sans-serif;color:var(--taupe);margin-top:6px}
+.evcard .note{margin:16px auto 0;max-width:30ch;font-size:14px;color:var(--taupe)}
+.evcard .go{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.evcard .pill{font-family:'Josefin Sans',sans-serif;font-size:11px;letter-spacing:.2em;padding:9px 16px 7px}
+.evnext{display:inline-block;margin-top:26px;font:400 11px 'Josefin Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);text-decoration:none}
+
+/* ---- infos pratiques ---- */
+.infos{background:var(--lin2)}
+.infos .info{background:var(--ivory)}
+.info{background:#fffaf2;border:1px solid var(--lin2);outline:1px solid var(--lin2);outline-offset:-7px;border-radius:4px;padding:10px 24px}
+.irow{padding:16px 0;text-align:center}
+.irow+.irow{border-top:1px solid var(--lin)}
+.irow h3{margin:0 0 6px;font:400 10px/1.6 'Josefin Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--terra)}
+.irow p{margin:0;font-size:14.5px;line-height:1.7;color:var(--ink)}
+.irow b{font:600 17px 'Cormorant Garamond',Georgia,serif;color:var(--wood)}
+.donecal{margin:26px auto 6px;max-width:440px}
+.donecal-t{font:300 20px 'Josefin Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--terra)}
+.cal.light{color:var(--ink);margin-top:10px}
+.cal.light .calname{color:var(--wood)}
+.cal.light .calwhen{color:var(--taupe);opacity:1}
+.cal.light .callinks a{color:var(--terra);border-bottom-color:var(--terra)}
+.cal.light .calitem+.calitem{border-top-color:var(--lin2)}
+.calitem[hidden]{display:none}
+.calitem.firstv{border-top:0!important}
+.parents{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:12px;margin:18px 0 16px;font-size:13px;white-space:nowrap;line-height:1.9;color:var(--ink)}
+.parents div:first-child{text-align:left}
+.parents div:last-child{text-align:right}
+.evnames2{display:flex;justify-content:center;align-items:flex-start;gap:12px;margin:28px 0 6px}
+.evnames2>div{text-align:center}
+.evnames2 .n{display:block;font:300 clamp(20px,5.6vw,26px)/1.1 'Josefin Sans',sans-serif;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase;color:var(--wood)}
+.evnames2 .he{display:block;margin-top:6px;font-size:17px;color:var(--ink)}
+.evnames2 .amp{font:italic 500 clamp(20px,5.6vw,24px)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--olive)}
+.names,.land-names,.evnames{white-space:nowrap}
+.names .and,.land-names span,.evnames span{display:inline;margin:0 .25em;vertical-align:baseline}
+.names{font-size:clamp(22px,6.4vw,36px);padding-left:.14em}
+.land-names{font-size:clamp(21px,6.6vw,36px);padding-left:.14em}
+.evnames{font-size:clamp(20px,6vw,30px);padding-left:.14em}
+.evcard .note.oneline{max-width:none;white-space:nowrap;font-size:clamp(11px,3.3vw,13px)}
+.irow p+p{margin-top:8px}
+.irow strong{font-weight:600;color:var(--wood)}
+.irow b{font:600 17.5px 'Cormorant Garamond',Georgia,serif;color:var(--terra)}
+.irow .k{font-weight:600;color:var(--wood)}
+.irow h3{font-size:12px!important;font-weight:500!important;letter-spacing:.24em!important}
+.irow h3::after{content:'';display:block;width:24px;height:1px;background:var(--terra2);margin:8px auto 0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fond" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="800" fill="#f5e3c8"/>
+      <path fill="#c4421c" d="M0 0H250C232 40 262 74 300 66C338 58 352 92 330 128C300 176 236 156 214 196C194 232 160 236 150 290C142 330 112 336 108 300C104 262 118 236 88 214C54 190 22 214 0 240Z"/>
+      <path fill="#e39c1f" d="M290 0H400V330C372 312 362 348 330 366C298 384 276 428 262 470C256 488 240 482 246 462C258 420 236 396 262 360C292 318 344 312 356 262C364 226 330 214 318 180C306 144 356 132 360 96C364 58 318 40 290 0Z"/>
+      <path fill="#f5e3c8" d="M354 60C380 40 400 56 400 90V210C380 226 344 222 330 196C314 166 330 80 354 60Z"/>
+      <path fill="#f0a91a" d="M0 430C40 420 54 470 44 510C34 556 58 600 100 620C150 644 176 700 196 800H0Z"/>
+      <path fill="#8f1a2f" d="M400 520V800H170C186 752 226 726 244 690C266 646 300 612 340 600C372 590 382 548 400 520Z"/>
+      <path fill="#f5e3c8" d="M262 690C280 652 330 640 352 666C374 694 352 746 316 766C284 784 244 760 252 728C254 712 256 702 262 690Z"/>
+      <path fill="#f2861d" d="M400 470C372 486 356 520 360 560C364 600 352 640 330 668C356 650 378 616 380 578C382 540 386 508 400 470Z"/>
+      <g fill="none" stroke="#8f8f5a" stroke-width="1.3">
+        <path d="M30 0C60 30 140 40 150 90C160 140 120 170 140 210C156 244 200 250 220 220C240 186 290 210 330 196"/>
+        <path d="M0 330C40 320 70 360 60 420C50 480 90 520 130 560C170 600 150 660 190 700C230 740 300 700 330 640"/>
+      </g>
+    </symbol>
+    <g id="palmier" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M96 300 C92 240 90 170 104 92" stroke-width="5"/>
+      <path d="M93 285h8M92 262h9M91 238h9M91 214h9M92 190h9M94 166h9M96 142h8M99 118h8" stroke-width="2" opacity=".6"/>
+      <g stroke-width="2.4">
+        <path d="M104 92 C80 70 44 66 12 84"/><path d="M60 74 l-8 10 M44 74 l-10 9 M30 78 l-8 10 M76 76 l-6 10"/>
+        <path d="M104 92 C88 58 60 40 30 42"/><path d="M70 50 l-4 12 M56 45 l-6 11 M44 43 l-6 11 M84 58 l-2 11"/>
+        <path d="M104 92 C110 56 132 32 160 26"/><path d="M118 52 l11 3 M128 40 l10 5 M142 32 l9 6"/>
+        <path d="M104 92 C130 74 166 76 196 96"/><path d="M134 80 l6 11 M150 80 l7 10 M166 84 l6 10 M180 88 l5 10"/>
+        <path d="M104 92 C126 96 150 118 162 150"/><path d="M124 104 l-9 6 M136 114 l-10 6 M146 126 l-10 5 M154 138 l-10 4"/>
+        <path d="M104 92 C82 100 62 124 56 154"/><path d="M84 106 l8 7 M74 118 l9 6 M66 130 l9 5 M60 142 l9 4"/>
+      </g>
+    </g>
+    <path id="etoile" d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z"/>
+  </defs>
+</svg>
+
+<!-- ENVELOPPE -->
+<div class="env" id="env">
+  <svg class="fond" aria-hidden="true"><use href="#fond"/></svg>
+  <div class="land">
+    <img class="land-logo" src="logo.png" alt="Barbara &amp; John">
+    <div class="land-names">Barbara<span>&amp;</span>John</div>
+    <div class="caps land-date">23 &amp; 24 juin 2027</div>
+    <div class="hand land-sub">Plus que…</div>
+    <div class="cd land-cd">
+      <div><b id="cd-j">–</b><span>jours</span></div>
+      <div><b id="cd-h">–</b><span>heures</span></div>
+      <div><b id="cd-m">–</b><span>minutes</span></div>
+      <div><b id="cd-s">–</b><span>secondes</span></div>
+    </div>
+    <button class="land-btn" id="openEnv" type="button">Voir l'invitation</button>
+  </div>
+  <svg class="spark" style="left:12%;top:16%;width:26px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+  <svg class="spark" style="right:14%;bottom:14%;width:32px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+</div>
+
+<div class="top"><div class="wrap">
+  <a href="#accueil" class="logo"><img src="logo.png" alt="Barbara &amp; John"></a>
+  <button class="menu-btn" id="openMenu" type="button" aria-expanded="false">Menu</button>
+</div></div>
+
+<nav class="menu" id="menu" hidden>
+  <button class="close" id="closeMenu" type="button" aria-label="Fermer">×</button>
+  <a href="#accueil">Accueil</a>
+  <a href="#ev-mairie">La mairie</a>
+  <a href="#ev-henne">Le henné</a>
+  <a href="#ev-houppa">Houppa</a>
+  <a href="#infos">Infos pratiques</a>
+  <a href="#reponse">Votre réponse</a>
+</nav>
+
+<!-- ACCUEIL -->
+<header class="hero" id="accueil">
+  <svg class="palm l" viewBox="0 0 210 300" aria-hidden="true"><use href="#palmier"/></svg>
+  <svg class="palm r" viewBox="0 0 210 300" aria-hidden="true"><use href="#palmier"/></svg>
+  <div class="bsd">בס״ד</div>
+  <div class="wrap" style="position:relative">
+    <div class="hand big">On se marie !</div>
+    <div class="names">Barbara<span class="and">&amp;</span>John</div>
+    <div class="caps date">23 &amp; 24 juin 2027</div>
+    <div class="lieu">sur la Côte d'Azur</div>
+    <p style="margin:10px auto 0;max-width:340px;color:var(--taupe)">Nous avons la joie de vous inviter à célébrer notre mariage, et comptons sur votre présence.</p>
+    <div class="photoframe"><img src="couple.webp" alt="Barbara et John enlacés face au coucher de soleil" width="1000" height="664"></div>
+  </div>
+</header>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin)"/></svg>
+
+<!-- UNE PAGE PAR ÉVÉNEMENT -->
+<section class="evpage" id="ev-mairie" style="background:var(--terra)">
+  <svg class="spark" style="left:8%;top:10%;width:24px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div class="evcard">
+      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 48h40M12 48V24M44 48V24M20 48V28M28 48V28M36 48V28M8 24h40L28 10z"/><path d="M28 4v6M28 4l6 2-6 2"/></svg>
+      <div class="kicker">Cérémonie civile</div>
+      <div class="evnames">Barbara<span>&amp;</span>John</div>
+      <div class="script">se diront oui !</div>
+      <div class="orn"></div>
+      <p class="l">le <b>mardi 8 juin 2027</b></p>
+      <p class="l">à <b>14h30</b> précises</p>
+      <p class="l">à la <b>mairie du 16<sup>e</sup></b></p>
+      <p class="l small">71 avenue Henri-Martin<br>75016 Paris</p>
+      <div class="go">
+        <a class="pill" href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <a class="evnext" href="#ev-henne">Le henné ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="evpage" id="ev-henne" style="background:var(--terra2)">
+  <svg class="spark" style="right:9%;top:12%;width:28px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div class="evcard">
+      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 50c-6-4-8-12-7-20 1-5 3-6 4-2l1 6V12c0-3 4-3 4 0v14V8c0-3 4-3 4 0v18V10c0-3 4-3 4 0v17V16c0-3 4-3 4 0v18c0 8-2 12-6 16z"/><circle cx="28" cy="38" r="3"/><path d="M24 30h8M22 44c2 1 8 1 10 0"/></svg>
+      <div class="kicker">Le henné</div>
+      <div class="evnames">Barbara<span>&amp;</span>John</div>
+      <div class="script">vous convient à leur henné</div>
+      <div class="orn"></div>
+      <p class="l">le <b>mercredi 23 juin 2027</b></p>
+      <p class="l">de 13h à 18h</p>
+      <p class="l">à la <b>Villa Djunah</b>, Juan-les-Pins</p>
+      <div class="go">
+        <a class="pill" href="https://waze.com/ul?q=Villa%20Djunah%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Djunah%20Juan-les-Pins" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <a class="evnext" href="#ev-houppa">Houppa &amp; soirée ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="evpage" id="ev-houppa" style="background:var(--bordeaux)">
+  <svg class="spark" style="left:10%;bottom:10%;width:30px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div class="evcard">
+      <div class="bsd">בס״ד</div>
+      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 50V20M44 50V20"/><path d="M8 20c8-8 32-8 40 0"/><path d="M8 20h40"/><path d="M14 20c0 8 4 12 6 14M42 20c0 8-4 12-6 14"/><circle cx="28" cy="12" r="2"/></svg>
+      <div class="kicker">Houppa</div>
+      <div class="parents">
+        <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
+        <div></div>
+      </div>
+      <p class="l">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants</p>
+      <div class="evnames2">
+        <div><span class="n">Barbara</span><span class="he" lang="he" dir="rtl">ברברה</span></div>
+        <span class="amp">&amp;</span>
+        <div><span class="n">John</span><span class="he" lang="he" dir="rtl">ג׳ון</span></div>
+      </div>
+      <div class="orn"></div>
+      <p class="l">et seront honorés de votre présence à la cérémonie religieuse qui sera célébrée</p>
+      <p class="l" style="margin-top:12px">le <b>jeudi 24 juin 2027</b> à <b>17h00</b></p>
+      <p class="l small" style="margin-top:2px">19 Sivan 5787</p>
+      <p class="l" style="margin-top:12px">à <b>Playa Chica</b></p>
+      <p class="l small">100 avenue du Général de Gaulle<br>06210 Mandelieu-la-Napoule</p>
+      <p class="note oneline">La cérémonie sera suivie du dîner et de la soirée.</p>
+      <div class="go">
+        <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <a class="evnext" href="#infos">Infos pratiques ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="band infos" id="infos" style="scroll-margin-top:62px;padding-block:44px">
+  <div class="wrap">
+    <div class="htitle"><div class="hand">Infos pratiques</div></div>
+    <div class="info">
+      <div class="irow">
+        <h3>Où dormir</h3>
+        <p><b>Mandelieu-la-Napoule</b>, près de Playa Chica, où auront lieu la houppa et la soirée.</p><p><b>Cannes</b>, une autre option pour votre séjour.</p><p><b>Juan-les-Pins</b>, près de la Villa Djunah, où aura lieu le henné.</p>
+      </div>
+      <div class="irow">
+        <h3>Comment venir</h3>
+        <p><strong>En avion</strong> · Aéroport Nice Côte d’Azur<br><strong>En train</strong> · Gares de Cannes ou d’Antibes</p>
+      </div>
+      <div class="irow">
+        <h3>Sur place</h3>
+        <p>La houppa et la soirée se dérouleront <span class="k">les pieds dans le sable</span>. Pensez à des <span class="k">sandales</span> ou à des chaussures à <span class="k">talons larges</span>, et à une <span class="k">petite veste</span> pour la soirée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ivory)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin2)"/></svg>
+<!-- RÉPONSE -->
+<section class="band rsvp" id="reponse" style="padding-top:20px">
+  <div class="wrap">
+    <div class="htitle"><div class="hand">Dites-nous oui !</div><small>votre réponse</small></div>
+    <p class="intro">Merci de nous indiquer votre présence pour chaque moment.</p>
+    <div class="card">
+      <svg class="stamp" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 3 C52 2 58 9 66 13 C76 19 77 30 77 40 C78 52 70 58 66 66 C58 76 48 78 40 77 C28 78 22 71 14 66 C4 59 3 50 3 40 C2 28 10 22 14 14 C22 4 30 3 40 3Z" fill="#8d4e33"/><circle cx="40" cy="40" r="27" fill="none" stroke="#a9643f" stroke-width="2"/><image href="logo.png" x="20" y="20" width="40" height="40" style="filter:brightness(0) invert(.92)"/></svg>
+      <form id="form" name="reponses" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Mariage Barbara &amp; John : nouvelle réponse">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <p hidden><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="mairie" id="f-mairie">
+        <input type="hidden" name="personnes_mairie" id="f-mairie-nb">
+        <input type="hidden" name="henne" id="f-henne">
+        <input type="hidden" name="personnes_henne" id="f-henne-nb">
+        <input type="hidden" name="mariage" id="f-mariage">
+        <input type="hidden" name="personnes_mariage" id="f-mariage-nb">
+        <input type="hidden" name="accompagnants_mairie" id="f-mairie-noms">
+        <input type="hidden" name="accompagnants_henne" id="f-henne-noms">
+        <input type="hidden" name="accompagnants_mariage" id="f-mariage-noms">
+        <label class="f" for="nom">Prénom et nom</label>
+        <input type="text" id="nom" name="nom" autocomplete="name" maxlength="120">
+        <div id="events"></div>
+        <div class="q">
+          <label class="f" for="message" style="text-transform:none;letter-spacing:.02em;font-size:15px">Un petit mot pour les mariés <span style="font-weight:300">(facultatif)</span></label>
+          <textarea id="message" name="message" maxlength="1000"></textarea>
+        </div>
+        <div class="err" id="err" hidden></div>
+        <button class="send" id="send" type="submit">Envoyer ma réponse</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <div class="hand" id="doneTitle">Merci !</div>
+        <p>Votre réponse est bien enregistrée.<br>Nous avons hâte de partager ces moments avec vous.</p>
+        <button type="button" id="again">Envoyer une autre réponse</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="doneCal" hidden>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--olive)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
+<section class="band olive" style="padding-block:30px 34px">
+  <div class="wrap">
+    <div class="htitle"><div class="hand">Notez la date !</div><small>ajoutez-la à votre agenda</small></div>
+    <div class="cal" style="margin-top:0">
+      <div class="calitem" data-ev="mairie"><div><div class="calname">La mairie</div><div class="calwhen">Mardi 8 juin · 14h30</div></div><div class="callinks"><a href="mairie.ics">Calendrier</a></div></div>
+      <div class="calitem" data-ev="henne"><div><div class="calname">Le henné</div><div class="calwhen">Mercredi 23 juin · 13h à 18h</div></div><div class="callinks"><a href="henne.ics">Calendrier</a></div></div>
+      <div class="calitem" data-ev="mariage"><div><div class="calname">Houppa &amp; soirée</div><div class="calwhen">Jeudi 24 juin · 17h00</div></div><div class="callinks"><a href="mariage.ics">Calendrier</a></div></div>
+    </div>
+  </div>
+</section>
+</div>
+<svg class="wave" id="footWave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
+<footer style="background:var(--terra)">
+  <div class="wrap">
+    <img src="logo.png" alt="">
+    <div class="hand">On a hâte de vous voir !</div>
+    <p>Barbara &amp; John · Juin 2027</p>
+  </div>
+</footer>
+
+<script>
+{
+  const env = document.getElementById('env');
+  let ouverte = false;
+  try { ouverte = sessionStorage.getItem('enveloppe') === '1'; } catch (e) {}
+  if (ouverte) env.hidden = true;
+  document.getElementById('openEnv').addEventListener('click', () => {
+    env.classList.add('open');
+    try { sessionStorage.setItem('enveloppe', '1'); } catch (e) {}
+    setTimeout(() => { env.hidden = true; }, 1500);
+  });
+
+  const menu = document.getElementById('menu'), openB = document.getElementById('openMenu');
+  openB.addEventListener('click', () => { menu.hidden = false; openB.setAttribute('aria-expanded', 'true'); });
+  const fermer = () => { menu.hidden = true; openB.setAttribute('aria-expanded', 'false'); };
+  document.getElementById('closeMenu').addEventListener('click', fermer);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fermer));
+
+  const cible = new Date('2027-06-24T00:00:00+02:00').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    let d = Math.max(0, cible - Date.now()) / 1000;
+    const j = Math.floor(d / 86400); d -= j * 86400;
+    const h = Math.floor(d / 3600); d -= h * 3600;
+    const m = Math.floor(d / 60), s = Math.floor(d - m * 60);
+    document.getElementById('cd-j').textContent = j;
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  };
+  tick(); setInterval(tick, 1000);
+
+  const EVENTS = [
+    { id: 'mairie',  titre: 'La mairie',       sous: 'Mardi 8 juin · 14h30 · Mairie du 16e, Paris' },
+    { id: 'henne',   titre: 'Le henné',        sous: 'Mercredi 23 juin · Villa Djunah, Juan-les-Pins' },
+    { id: 'mariage', titre: 'Houppa & soirée', sous: 'Jeudi 24 juin · 17h00 · Playa Chica, Mandelieu' }
+  ];
+  let etat = {};
+  const raz = () => { etat = {}; EVENTS.forEach(e => { etat[e.id] = { statut: '', nb: 1, noms: [] }; }); };
+  raz();
+
+  const box = document.getElementById('events');
+  box.innerHTML = EVENTS.map(e => `
+    <div class="q" data-ev="${e.id}">
+      <h4>${e.titre}</h4>
+      <div class="sub">${e.sous}</div>
+      <div class="choice">
+        <button type="button" class="yes" aria-pressed="false" id="${e.id}-oui">Avec grand plaisir !</button>
+        <button type="button" class="no" aria-pressed="false" id="${e.id}-non">Je ne pourrai pas être là</button>
+      </div>
+      <div class="count" hidden>
+        <span>Nous serons</span>
+        <div class="step">
+          <button type="button" class="moins" aria-label="Une personne de moins">−</button>
+          <output>1</output>
+          <button type="button" class="plus" aria-label="Une personne de plus">+</button>
+        </div>
+      </div>
+      <div class="noms" hidden></div>
+    </div>`).join('');
+
+  const rendre = () => document.querySelectorAll('.q[data-ev]').forEach(q => {
+    const s = etat[q.dataset.ev];
+    q.querySelector('.yes').setAttribute('aria-pressed', s.statut === 'oui');
+    q.querySelector('.no').setAttribute('aria-pressed', s.statut === 'non');
+    q.querySelector('.count').hidden = s.statut !== 'oui';
+    q.querySelector('output').textContent = s.nb;
+    const noms = q.querySelector('.noms');
+    noms.hidden = s.statut !== 'oui' || s.nb < 2;
+    if (noms.children.length !== (s.nb - 1) * 2) {
+      noms.innerHTML = Array.from({ length: s.nb - 1 }, (_, i) =>
+        `<label for="${q.dataset.ev}-p${i}">Personne ${i + 2} · prénom et nom</label>
+         <input type="text" id="${q.dataset.ev}-p${i}" data-i="${i}" maxlength="120" autocomplete="off" value="${(s.noms[i] || '').replace(/"/g, '&quot;')}">`).join('');
+    }
+  });
+
+  box.addEventListener('input', ev => {
+    const q = ev.target.closest('.q'); if (!q || ev.target.dataset.i === undefined) return;
+    etat[q.dataset.ev].noms[+ev.target.dataset.i] = ev.target.value;
+  });
+
+  box.addEventListener('click', ev => {
+    const q = ev.target.closest('.q'); if (!q || ev.target.tagName !== 'BUTTON') return;
+    const s = etat[q.dataset.ev], b = ev.target;
+    if (b.classList.contains('yes')) s.statut = 'oui';
+    else if (b.classList.contains('no')) s.statut = 'non';
+    else if (b.classList.contains('plus')) {
+      s.nb = Math.min(20, s.nb + 1);
+      const i = s.nb - 2;
+      if (i >= 0 && !s.noms[i]) {
+        const autre = EVENTS.map(e => etat[e.id]).find(o => o !== s && o.noms[i]);
+        if (autre) s.noms[i] = autre.noms[i];
+      }
+    }
+    else if (b.classList.contains('moins')) s.nb = Math.max(1, s.nb - 1);
+    rendre();
+  });
+
+  const form = document.getElementById('form'), err = document.getElementById('err'), send = document.getElementById('send');
+  const montrerErreur = m => { err.textContent = m; err.hidden = false; };
+
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    err.hidden = true;
+    const nom = document.getElementById('nom').value.trim();
+    if (!nom) return montrerErreur('Merci d’indiquer votre prénom et votre nom.');
+    if (!EVENTS.some(e => etat[e.id].statut)) return montrerErreur('Merci de répondre pour au moins un événement.');
+    const manque = EVENTS.find(e => etat[e.id].statut === 'oui' && etat[e.id].noms.slice(0, etat[e.id].nb - 1).filter(n => n && n.trim()).length < etat[e.id].nb - 1);
+    if (manque) return montrerErreur('Merci d’indiquer le prénom et le nom de chaque personne (' + manque.titre + ').');
+    EVENTS.forEach(e => {
+      const st = etat[e.id].statut;
+      document.getElementById('f-' + e.id).value = st === 'oui' ? 'Présent' : st === 'non' ? 'Absent' : 'Pas de réponse';
+      document.getElementById('f-' + e.id + '-nb').value = st === 'oui' ? etat[e.id].nb : 0;
+      document.getElementById('f-' + e.id + '-noms').value = st === 'oui' ? etat[e.id].noms.slice(0, etat[e.id].nb - 1).map(n => n.trim()).join(', ') : '';
+    });
+    send.disabled = true; send.textContent = 'Envoi en cours…';
+    // Adresse de réception FormSubmit (à remplacer par le code reçu après activation pour masquer l'e-mail)
+    const FORMSUBMIT = 'https://formsubmit.co/ajax/b.dray@mailistec.fr';
+    fetch(FORMSUBMIT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))) })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        if (String(d.success) !== 'true') throw new Error();
+        document.getElementById('doneTitle').textContent = 'Merci ' + nom.split(/\s+/)[0] + ' !';
+        let nbOui = 0;
+        document.querySelectorAll('#doneCal .calitem').forEach(el => {
+          const oui = etat[el.dataset.ev].statut === 'oui';
+          el.hidden = !oui; el.classList.toggle('firstv', oui && nbOui === 0); if (oui) nbOui++;
+        });
+        document.getElementById('doneCal').hidden = nbOui === 0;
+        document.querySelector('#footWave path').setAttribute('fill', nbOui ? 'var(--olive)' : 'var(--ivory)');
+        form.hidden = true; document.getElementById('done').hidden = false;
+        document.getElementById('reponse').scrollIntoView();
+      })
+      .catch(() => montrerErreur('Une erreur est survenue, merci de réessayer dans un instant.'))
+      .finally(() => { send.disabled = false; send.textContent = 'Envoyer ma réponse'; });
+  });
+
+  document.getElementById('again').addEventListener('click', () => {
+    form.reset(); raz(); rendre();
+    document.getElementById('done').hidden = true; form.hidden = false;
+    document.getElementById('doneCal').hidden = true; document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
+  });
+}
+</script>
+</body>
+</html>
