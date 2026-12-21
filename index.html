@@ -587,10 +587,20 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       document.getElementById('f-' + e.id + '-noms').value = st === 'oui' ? etat[e.id].noms.slice(0, etat[e.id].nb - 1).map(n => n.trim()).join(', ') : '';
     });
     send.disabled = true; send.textContent = 'Envoi en cours…';
-    // Adresse de réception FormSubmit (à remplacer par le code reçu après activation pour masquer l'e-mail)
-    const FORMSUBMIT = 'https://formsubmit.co/ajax/b.dray@mailistec.fr';
+    // Adresse de réception FormSubmit (code d'activation, l'e-mail reste masqué)
+    const FORMSUBMIT = 'https://formsubmit.co/ajax/a43c897a143131aa57de8221a302e1a8';
     fetch(FORMSUBMIT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form))) })
+      body: JSON.stringify((() => {
+        const f = Object.fromEntries(new FormData(form));
+        return {
+          _subject: 'Réponse mariage : ' + f.nom, _template: f._template, _captcha: f._captcha, _honey: f._honey,
+          'Nom': f.nom,
+          'Mairie': f.mairie, 'Mairie · nombre': f.personnes_mairie, 'Mairie · accompagnants': f.accompagnants_mairie || '—',
+          'Henné': f.henne, 'Henné · nombre': f.personnes_henne, 'Henné · accompagnants': f.accompagnants_henne || '—',
+          'Houppa & soirée': f.mariage, 'Houppa · nombre': f.personnes_mariage, 'Houppa · accompagnants': f.accompagnants_mariage || '—',
+          'Petit mot': f.message || '—'
+        };
+      })()) })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => {
         if (String(d.success) !== 'true') throw new Error();
