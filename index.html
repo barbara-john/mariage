@@ -507,7 +507,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   const EVENTS = [
     { id: 'mairie',  titre: 'La mairie',       sous: 'Mardi 8 juin · 14h30 · Mairie du 16e, Paris' },
     { id: 'henne',   titre: 'Le henné',        sous: 'Mercredi 23 juin · Villa Djunah, Juan-les-Pins' },
-    { id: 'mariage', titre: 'Houppa & soirée', sous: 'Jeudi 24 juin · 17h00 · Playa Chica, Mandelieu' }
+    { id: 'mariage', titre: 'Houppa-Soirée', sous: 'Jeudi 24 juin · 17h00 · Playa Chica, Mandelieu' }
   ];
   let etat = {};
   const raz = () => { etat = {}; EVENTS.forEach(e => { etat[e.id] = { statut: '', nb: 1, noms: [] }; }); };
@@ -593,11 +593,12 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     const donnees = {
       _subject: 'Réponse mariage : ' + f.nom, _template: 'table', _captcha: 'false', _honey: f._honey || '',
       'Nom': f.nom,
-      'Mairie': f.mairie, 'Mairie · nombre': f.personnes_mairie, 'Mairie · accompagnants': f.accompagnants_mairie || '—',
-      'Henné': f.henne, 'Henné · nombre': f.personnes_henne, 'Henné · accompagnants': f.accompagnants_henne || '—',
-      'Houppa & soirée': f.mariage, 'Houppa · nombre': f.personnes_mariage, 'Houppa · accompagnants': f.accompagnants_mariage || '—',
-      'Petit mot': f.message || '—'
+      'Mairie': f.mairie, 'Mairie-Nombre': f.personnes_mairie, 'Mairie-Accompagnants': f.accompagnants_mairie || '—',
+      'Henné': f.henne, 'Henné-Nombre': f.personnes_henne, 'Henné-Accompagnants': f.accompagnants_henne || '—',
+      'Houppa-Soirée': f.mariage, 'Houppa-Nombre': f.personnes_mariage, 'Houppa-Accompagnants': f.accompagnants_mariage || '—',
+      'Petit-Mot': f.message || '—'
     };
+        // Envoi en arrière-plan (format JSON, celui qui a été testé avec succès)
     // Envoi en arrière-plan : il continue même si l'invité ferme la page (keepalive)
     const envoyer = () => {
       const fd = new FormData(); Object.entries(donnees).forEach(([k, v]) => fd.append(k, v));
