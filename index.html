@@ -442,6 +442,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       </form>
       <div class="done" id="done" hidden>
         <div class="hand" id="doneTitle">Merci !</div>
+        <p class="err" id="doneWarn" hidden>Votre réponse n’a pas pu être envoyée. Merci de vérifier votre connexion et de cliquer sur « Envoyer une autre réponse » pour réessayer.</p>
         <p>Votre réponse est bien enregistrée.<br>Nous avons hâte de partager ces moments avec vous.</p>
         <button type="button" id="again">Envoyer une autre réponse</button>
       </div>
@@ -586,42 +587,54 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       document.getElementById('f-' + e.id + '-nb').value = st === 'oui' ? etat[e.id].nb : 0;
       document.getElementById('f-' + e.id + '-noms').value = st === 'oui' ? etat[e.id].noms.slice(0, etat[e.id].nb - 1).map(n => n.trim()).join(', ') : '';
     });
-    send.disabled = true; send.textContent = 'Envoi en cours…';
     // Adresse de réception FormSubmit (code d'activation, l'e-mail reste masqué)
     const FORMSUBMIT = 'https://formsubmit.co/ajax/a43c897a143131aa57de8221a302e1a8';
-    fetch(FORMSUBMIT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify((() => {
-        const f = Object.fromEntries(new FormData(form));
-        return {
-          _subject: 'Réponse mariage : ' + f.nom, _template: f._template, _captcha: f._captcha, _honey: f._honey,
-          'Nom': f.nom,
-          'Mairie': f.mairie, 'Mairie · nombre': f.personnes_mairie, 'Mairie · accompagnants': f.accompagnants_mairie || '—',
-          'Henné': f.henne, 'Henné · nombre': f.personnes_henne, 'Henné · accompagnants': f.accompagnants_henne || '—',
-          'Houppa & soirée': f.mariage, 'Houppa · nombre': f.personnes_mariage, 'Houppa · accompagnants': f.accompagnants_mariage || '—',
-          'Petit mot': f.message || '—'
-        };
-      })()) })
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        if (String(d.success) !== 'true') throw new Error();
-        document.getElementById('doneTitle').textContent = 'Merci ' + nom.split(/\s+/)[0] + ' !';
-        let nbOui = 0;
-        document.querySelectorAll('#doneCal .calitem').forEach(el => {
-          const oui = etat[el.dataset.ev].statut === 'oui';
-          el.hidden = !oui; el.classList.toggle('firstv', oui && nbOui === 0); if (oui) nbOui++;
-        });
-        document.getElementById('doneCal').hidden = nbOui === 0;
-        document.querySelector('#footWave path').setAttribute('fill', nbOui ? 'var(--olive)' : 'var(--ivory)');
-        form.hidden = true; document.getElementById('done').hidden = false;
-        document.getElementById('reponse').scrollIntoView();
-      })
-      .catch(() => montrerErreur('Une erreur est survenue, merci de réessayer dans un instant.'))
-      .finally(() => { send.disabled = false; send.textContent = 'Envoyer ma réponse'; });
+    const f = Object.fromEntries(new FormData(form));
+    const donnees = {
+      _subject: 'Réponse mariage : ' + f.nom, _template: 'table', _captcha: 'false', _honey: f._honey || '',
+      'Nom': f.nom,
+      'Mairie': f.mairie, 'Mairie · nombre': f.personnes_mairie, 'Mairie · accompagnants': f.accompagnants_mairie || '—',
+      'Henné': f.henne, 'Henné · nombre': f.personnes_henne, 'Henné · accompagnants': f.accompagnants_henne || '—',
+      'Houppa & soirée': f.mariage, 'Houppa · nombre': f.personnes_mariage, 'Houppa · accompagnants': f.accompagnants_mariage || '—',
+      'Petit mot': f.message || '—'
+    };
+    // Envoi en arrière-plan : il continue même si l'invité ferme la page (keepalive)
+    const envoyer = () => {
+      const fd = new FormData(); Object.entries(donnees).forEach(([k, v]) => fd.append(k, v));
+      return fetch(FORMSUBMIT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' }, keepalive: true })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => { if (String(d.success) !== 'true') throw new Error(); });
+    };
+    try { localStorage.setItem('reponse_en_attente', JSON.stringify(donnees)); } catch (e) {}
+    envoyer()
+      .catch(() => new Promise(res => setTimeout(res, 3000)).then(envoyer))
+      .then(() => { try { localStorage.removeItem('reponse_en_attente'); } catch (e) {} })
+      .catch(() => { document.getElementById('doneWarn').hidden = false; });
+    // Remerciement immédiat, sans attendre le serveur
+    document.getElementById('doneTitle').textContent = 'Merci ' + nom.split(/\s+/)[0] + ' !';
+    let nbOui = 0;
+    document.querySelectorAll('#doneCal .calitem').forEach(el => {
+      const oui = etat[el.dataset.ev].statut === 'oui';
+      el.hidden = !oui; el.classList.toggle('firstv', oui && nbOui === 0); if (oui) nbOui++;
+    });
+    document.getElementById('doneCal').hidden = nbOui === 0;
+    document.querySelector('#footWave path').setAttribute('fill', nbOui ? 'var(--olive)' : 'var(--ivory)');
+    form.hidden = true; document.getElementById('done').hidden = false;
+    document.getElementById('reponse').scrollIntoView();
   });
+
+  try {
+    const attente = localStorage.getItem('reponse_en_attente');
+    if (attente) {
+      const fd = new FormData(); Object.entries(JSON.parse(attente)).forEach(([k, v]) => fd.append(k, v));
+      fetch('https://formsubmit.co/ajax/a43c897a143131aa57de8221a302e1a8', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+        .then(r => r.ok ? r.json() : Promise.reject()).then(d => { if (String(d.success) === 'true') localStorage.removeItem('reponse_en_attente'); }).catch(() => {});
+    }
+  } catch (e) {}
 
   document.getElementById('again').addEventListener('click', () => {
     form.reset(); raz(); rendre();
-    document.getElementById('done').hidden = true; form.hidden = false;
+    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; form.hidden = false;
     document.getElementById('doneCal').hidden = true; document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
   });
 }
