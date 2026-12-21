@@ -223,6 +223,63 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 .irow .k{font-weight:600;color:var(--wood)}
 .irow h3{font-size:12px!important;font-weight:500!important;letter-spacing:.24em!important}
 .irow h3::after{content:'';display:block;width:24px;height:1px;background:var(--terra2);margin:8px auto 0}
+
+/* ===== Écran d'accueil (page 1) ===== */
+.env{background:var(--lin);overflow:hidden}
+.env .land{background:none;border-radius:0;padding:24px 16px;max-width:520px;position:relative;z-index:1}
+.deco{position:absolute;pointer-events:none;display:block}
+.deco-rouge{top:0;left:21vw;width:clamp(70px,9vw,130px);height:auto}
+.deco-ligne{top:0;left:0;height:100%;width:clamp(70px,17vw,230px)}
+.deco-moutarde{left:0;bottom:0;width:clamp(70px,11vw,150px);height:clamp(110px,34vh,260px)}
+.deco-vague{top:0;right:0;width:clamp(90px,17vw,250px);height:clamp(180px,58vh,520px)}
+.deco-orange{right:0;bottom:0;width:clamp(44px,6vw,90px);height:clamp(44px,6vw,90px)}
+.env .spark{color:#fff}
+.land-logo{width:clamp(90px,10vw,120px);margin:0 auto 18px}
+.env .land-names{font-size:clamp(22px,6.4vw,44px)}
+.land-date{font-size:clamp(14px,1.6vw,18px);margin-top:16px;color:var(--ink)}
+.env .land-sub{font-size:clamp(30px,3.6vw,42px);margin:28px 0 12px}
+.land-cd{grid-template-columns:repeat(4,minmax(0,1fr));width:min(440px,100%);margin:0 auto;gap:0}
+.land-cd b{font-size:clamp(34px,5vw,50px)!important}
+.land-btn{margin-top:30px;padding:14px 34px;letter-spacing:.24em}
+@media (max-width:820px){
+  .deco-vague{width:24vw;height:30vh}
+  .deco-rouge{left:8vw}
+  .deco-ligne{width:12vw;opacity:.7}
+  .deco-moutarde{height:22vh}
+}
+
+/* ===== Barre de menu (page 2) ===== */
+.top{background:var(--ivory);border-bottom:1px solid var(--lin2)}
+.nav-desk{display:none}
+@media (min-width:860px){
+  .top .wrap{max-width:none;height:84px;padding-left:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
+  .top .logo img{height:58px}
+  .menu-btn{display:none}
+  .nav-desk{display:flex;align-items:center;gap:44px}
+  .nav-desk a{font:400 16px 'Jost',system-ui,sans-serif;color:var(--wood);text-decoration:none;letter-spacing:.01em}
+  .nav-desk a:hover{color:var(--terra)}
+  .nav-desk .nav-cta{border:1.5px solid var(--wood);border-radius:999px;padding:10px 26px;background:var(--ivory)}
+  .nav-desk .nav-cta:hover{background:var(--lin);color:var(--wood)}
+}
+
+/* ===== Haut de l'invitation (page 2) ===== */
+.hero{padding-block:30px 56px}
+.hero .bsd{top:14px}
+.intro-txt{margin:12px auto 0;max-width:330px;color:var(--wood);font-size:16px;line-height:1.55}
+@media (min-width:860px){
+  .hero .wrap{max-width:720px}
+  .intro-txt{max-width:480px;font-size:18px}
+  .hero .hand.big{font-size:60px}
+  .names{font-size:40px}
+}
+.photoframe{margin-top:16px}
+.palm.l{left:1.5vw;bottom:0;width:clamp(90px,10vw,150px)}
+.palm.r{right:1.5vw;bottom:0;width:clamp(90px,10vw,150px)}
+.photoframe{z-index:1}
+.br-desk{display:none}
+@media (min-width:860px){.br-desk{display:inline}.intro-txt{max-width:none}}
+@media (max-width:859px){.palm.l,.palm.r{width:64px;opacity:.75}}
+@media (max-width:820px){.env .spark-d{top:auto!important;bottom:16%;right:12%!important}}
 </style>
 </head>
 <body>
@@ -261,7 +318,14 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 
 <!-- ENVELOPPE -->
 <div class="env" id="env">
-  <svg class="fond" aria-hidden="true"><use href="#fond"/></svg>
+  <!-- formes décoratives, ancrées aux bords -->
+  <svg class="deco deco-rouge" viewBox="0 0 120 80" aria-hidden="true"><path d="M0 0H120C118 38 92 74 58 76C26 78 4 46 0 0Z" fill="#c4421c"/></svg>
+  <svg class="deco deco-ligne" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C70 52 128 96 140 190C152 290 118 370 128 450C138 525 168 570 196 600" fill="none" stroke="#8a9161" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="deco deco-moutarde" viewBox="0 0 120 200" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M0 4C66 0 120 48 120 122V200H0Z" fill="#e3a93a"/></svg>
+  <svg class="deco deco-vague" viewBox="0 0 200 400" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M200 0H142C118 58 64 112 54 196C44 276 98 336 200 372V306C152 290 120 258 124 206C128 140 176 96 200 52Z" fill="#e3a93a"/></svg>
+  <svg class="deco deco-orange" viewBox="0 0 80 80" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M80 0V80H0C18 42 44 12 80 0Z" fill="#f2861d"/></svg>
+  <svg class="spark" style="left:15%;top:13%;width:26px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
+  <svg class="spark spark-d" style="right:10%;top:56%;width:30px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
   <div class="land">
     <img class="land-logo" src="logo.png" alt="Barbara &amp; John">
     <div class="land-names">Barbara<span>&amp;</span>John</div>
@@ -275,12 +339,15 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     </div>
     <button class="land-btn" id="openEnv" type="button">Voir l'invitation</button>
   </div>
-  <svg class="spark" style="left:12%;top:16%;width:26px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
-  <svg class="spark" style="right:14%;bottom:14%;width:32px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
 </div>
 
 <div class="top"><div class="wrap">
   <a href="#accueil" class="logo"><img src="logo.png" alt="Barbara &amp; John"></a>
+  <nav class="nav-desk" aria-label="Navigation">
+    <a href="#ev-mairie">Le programme</a>
+    <a href="#infos">Infos pratiques</a>
+    <a href="#reponse" class="nav-cta">Confirmer ma présence</a>
+  </nav>
   <button class="menu-btn" id="openMenu" type="button" aria-expanded="false">Menu</button>
 </div></div>
 
@@ -304,7 +371,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     <div class="names">Barbara<span class="and">&amp;</span>John</div>
     <div class="caps date">23 &amp; 24 juin 2027</div>
     <div class="lieu">sur la Côte d'Azur</div>
-    <p style="margin:10px auto 0;max-width:340px;color:var(--taupe)">Nous avons la joie de vous inviter à célébrer notre mariage, et comptons sur votre présence.</p>
+    <p class="intro-txt">Nous avons la joie de vous inviter à célébrer<br class="br-desk"> notre mariage, et comptons sur votre présence.</p>
     <div class="photoframe"><img src="couple.webp" alt="Barbara et John enlacés face au coucher de soleil" width="1000" height="664"></div>
   </div>
 </header>
