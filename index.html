@@ -289,6 +289,19 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .evpage .evcard{width:504px;max-width:100%;min-height:560px;margin:0 auto;
     display:flex;flex-direction:column;justify-content:center}
 }
+
+/* Accueil : le haut (« On se marie ! ») ne passe plus sous la barre */
+.hero{scroll-margin-top:62px}
+@media (min-width:860px){.hero{scroll-margin-top:84px}}
+
+/* Accueil ordinateur : la vague terracotta reste visible en bas de l'écran */
+@media (min-width:860px){
+  .hero{padding-bottom:26px}
+  .photoframe{width:auto;display:table;margin-left:auto;margin-right:auto}
+  .photoframe img{width:auto;height:clamp(120px,calc(100vh - 480px),265px)}
+}
+/* Vague : suppression du fin trait rouge à la jonction */
+.wave{position:relative;z-index:2;overflow:visible;margin-top:-1px}
 </style>
 </head>
 <body>
@@ -384,7 +397,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     <div class="photoframe"><img src="couple.webp" alt="Barbara et John enlacés face au coucher de soleil" width="1000" height="664"></div>
   </div>
 </header>
-<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin)"/></svg>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin)"/></svg>
 
 <!-- UNE PAGE PAR ÉVÉNEMENT -->
 <section class="evpage" id="ev-mairie" style="background:var(--terra)">
@@ -484,7 +497,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   </div>
 </section>
 
-<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ivory)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin2)"/></svg>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--ivory)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin2)"/></svg>
 <!-- RÉPONSE -->
 <section class="band rsvp" id="reponse" style="padding-top:20px">
   <div class="wrap">
@@ -527,7 +540,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 </section>
 
 <div id="doneCal" hidden>
-<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--olive)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--olive)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
 <section class="band olive" style="padding-block:30px 34px">
   <div class="wrap">
     <div class="htitle"><div class="hand">Notez la date !</div><small>ajoutez-la à votre agenda</small></div>
@@ -539,7 +552,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   </div>
 </section>
 </div>
-<svg class="wave" id="footWave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 0 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
+<svg class="wave" id="footWave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
 <footer style="background:var(--terra)">
   <div class="wrap">
     <img src="logo.png" alt="">
