@@ -302,6 +302,22 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 }
 /* Vague : suppression du fin trait rouge à la jonction */
 .wave{position:relative;z-index:2;overflow:visible;margin-top:-1px}
+
+/* Cartons des événements (ordinateur) : plus larges, même taille, tenant sur un écran */
+@media (min-width:860px){
+  .evpage{padding:20px 0;min-height:calc(100vh - 84px)}
+  .evpage .evcard{width:min(860px,86vw);min-height:0;height:clamp(480px,calc(100vh - 84px - 40px),600px);
+    padding:30px 48px 26px;justify-content:center;overflow:hidden}
+  .evpage .evcard .ic.big{width:48px;height:48px;margin-bottom:10px}
+  .hp .parents{position:absolute;top:34px;left:44px;right:44px;margin:0;line-height:1.75;font-size:13.5px}
+  .hp .parents div:last-child{padding-top:22px}
+  .hp .kicker{margin-bottom:14px}
+  .hp .evnames2{margin:14px 0 4px}
+  .hp .l{margin-top:4px}
+  .hp-info{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;max-width:640px;margin:0 auto}
+  .hp .note.oneline{margin-top:12px}
+  .hp .go{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -443,7 +459,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   </div>
 </section>
 
-<section class="evpage" id="ev-houppa" style="background:var(--bordeaux)">
+<section class="evpage hp" id="ev-houppa" style="background:var(--bordeaux)">
   <svg class="spark" style="left:10%;bottom:10%;width:30px" viewBox="0 0 24 24" aria-hidden="true"><use href="#etoile" fill="currentColor"/></svg>
   <div class="wrap">
     <div class="evcard">
@@ -462,10 +478,12 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       </div>
       <div class="orn"></div>
       <p class="l">et seront honorés de votre présence à la cérémonie religieuse qui sera célébrée</p>
-      <p class="l" style="margin-top:12px">le <b>jeudi 24 juin 2027</b> à <b>17h00</b></p>
-      <p class="l small" style="margin-top:2px">19 Sivan 5787</p>
-      <p class="l" style="margin-top:12px">à <b>Playa Chica</b></p>
-      <p class="l small">100 avenue du Général de Gaulle<br>06210 Mandelieu-la-Napoule</p>
+      <div class="hp-info">
+        <div><p class="l" style="margin-top:12px">le <b>jeudi 24 juin 2027</b> à <b>17h00</b></p>
+        <p class="l small" style="margin-top:2px">19 Sivan 5787</p></div>
+        <div><p class="l" style="margin-top:12px">à <b>Playa Chica</b></p>
+        <p class="l small">100 avenue du Général de Gaulle<br>06210 Mandelieu-la-Napoule</p></div>
+      </div>
       <p class="note oneline">La cérémonie sera suivie du dîner et de la soirée.</p>
       <div class="go">
         <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
