@@ -306,7 +306,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 /* Cartons des événements (ordinateur) : plus larges, même taille, tenant sur un écran */
 @media (min-width:860px){
   .evpage{padding:20px 0;min-height:calc(100vh - 84px)}
-  .evpage .evcard{width:min(860px,86vw);min-height:0;height:clamp(480px,calc(100vh - 84px - 40px),600px);
+  .evpage .evcard{width:min(860px,86vw);min-height:0;height:clamp(516px,calc(100vh - 84px - 40px),600px);
     padding:30px 48px 26px;justify-content:center;overflow:hidden}
   .evpage .evcard .ic.big{width:48px;height:48px;margin-bottom:10px}
   .hp .parents{position:absolute;top:34px;left:44px;right:44px;margin:0;line-height:1.75;font-size:13.5px}
@@ -321,6 +321,25 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 
 /* Accueil ordinateur : seule la partie rouge apparaît sous la vague */
 @media (min-width:860px){.hero+.wave{border-bottom:max(90px,calc(100vh - 690px)) solid var(--terra);box-sizing:content-box}}
+
+/* Pictos des événements agrandis */
+.evcard .ic.big{width:72px;height:72px;margin-bottom:14px}
+@media (min-width:860px){.evpage .evcard>*{flex-shrink:0}.evpage .evcard .ic.big{width:76px;height:76px;margin-bottom:10px}}
+
+/* Cartons un peu moins larges, espacements resserrés pour garder tout visible */
+@media (min-width:860px){
+  .evpage .evcard{width:min(760px,82vw);padding:24px 48px 18px}
+  .hp .parents{top:30px}
+  .hp .kicker{margin-bottom:10px}
+  .hp .evnames2{margin:10px 0 2px}
+  .hp .orn{margin-block:8px}
+}
+
+/* Infos pratiques : cadre plus large sur ordinateur */
+@media (min-width:860px){
+  #infos>.wrap{max-width:none}
+  #infos .info{width:min(620px,80vw);margin-left:auto;margin-right:auto}
+}
 </style>
 </head>
 <body>
