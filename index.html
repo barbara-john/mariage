@@ -1115,8 +1115,10 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   });
   // La musique démarre d'elle-même quand l'invité clique sur « Voir l'invitation »
   const ouvrir = document.getElementById('openEnv');
-  if (ouvrir) ouvrir.addEventListener('click', () => {
-    if (!audio.paused) return;
+  let essai = 0;
+  const demarrer = () => {
+    if (!audio.paused || Date.now() - essai < 600) return;
+    essai = Date.now();
     audio.volume = 0.25;
     const p = audio.play();
     if (p && p.catch) p.catch(() => {
@@ -1124,8 +1126,11 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       // Si le navigateur a refusé, on réessaie au prochain toucher / clic sur la page
       const relancer = () => { audio.play().catch(() => {}); };
       document.addEventListener('pointerdown', relancer, { once: true, capture: true });
+      document.addEventListener('touchend', relancer, { once: true, capture: true });
     });
-  });
+  };
+  // iPhone : on lance dès la fin du toucher (geste reconnu par Safari), et au clic ailleurs
+  if (ouvrir) ['touchend', 'pointerup', 'click'].forEach(t => ouvrir.addEventListener(t, demarrer));
   audio.addEventListener('play', () => maj(true));
   audio.addEventListener('pause', () => maj(false));
   audio.addEventListener('error', () => { maj(false); });
