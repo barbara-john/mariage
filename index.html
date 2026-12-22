@@ -598,6 +598,23 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   #infos .irow{padding:9px 0}
   #infos .htitle .hand{font-size:34px}
 }
+
+/* Téléphone : carton Houppa un peu plus haut (plus d'air) */
+@media (max-width:859px){
+  .hp .evcard{padding:30px 18px 24px}
+  .hp .kicker{margin-bottom:4px}
+  .hp .parents{margin:12px 0 10px;line-height:1.65}
+  .hp .evnames2{margin:14px 0 4px}
+  .hp .orn{margin-block:10px}
+  .hp .hp-info p.l{margin-top:10px!important}
+  .hp .note.oneline{margin-top:12px}
+  .hp .go{margin-top:12px}
+}
+
+/* Téléphone : marge de sécurité pour que la couleur suivante n'apparaisse jamais sous la barre Safari */
+@media (max-width:859px){
+  .evpage,.evpage.hp,#infos{min-height:calc(100vh + 20px);min-height:calc(100lvh + 20px)}
+}
 </style>
 </head>
 <body>
@@ -734,7 +751,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       <div class="script">vous convient à leur henné</div>
       <div class="orn"></div>
       <p class="l">le <b>mercredi 23 juin 2027</b></p>
-      <p class="l">de 13h à 18h</p>
+      <p class="l">de 12h30 à 18h</p>
       <p class="l">à la <b>Villa Djunah</b>, Juan-les-Pins</p>
       <div class="go">
         <a class="pill" href="https://waze.com/ul?q=Villa%20Djunah%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
@@ -852,7 +869,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     <div class="htitle"><div class="hand">Notez la date !</div><small>ajoutez-la à votre agenda</small></div>
     <div class="cal" style="margin-top:0">
       <div class="calitem" data-ev="mairie"><div><div class="calname">La mairie</div><div class="calwhen">Mardi 8 juin · 14h30</div></div><div class="callinks"><a href="mairie.ics">Calendrier</a></div></div>
-      <div class="calitem" data-ev="henne"><div><div class="calname">Le henné</div><div class="calwhen">Mercredi 23 juin · 13h à 18h</div></div><div class="callinks"><a href="henne.ics">Calendrier</a></div></div>
+      <div class="calitem" data-ev="henne"><div><div class="calname">Le henné</div><div class="calwhen">Mercredi 23 juin · 12h30 à 18h</div></div><div class="callinks"><a href="henne.ics">Calendrier</a></div></div>
       <div class="calitem" data-ev="mariage"><div><div class="calname">Houppa &amp; soirée</div><div class="calwhen">Jeudi 24 juin · 17h00</div></div><div class="callinks"><a href="mariage.ics">Calendrier</a></div></div>
     </div>
   </div>
