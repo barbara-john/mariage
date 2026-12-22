@@ -16,7 +16,7 @@
    COLOUR crème #f5e3c8, rouge brique #c4421c, moutarde #e39c1f, bordeaux #8f1a2f, orange #f2861d, taupe #8c7464, olive #6b7444, bois #795044
    TYPE Josefin Sans fin en capitales espacées (titres), Pinyon Script (accents), Cormorant Garamond (noms de lieux), Jost (texte)
    LAYOUT colonne de 560px, bandes pleine largeur séparées par des vagues */
-:root{--ivory:#fbf1e1;--lin:#f5e3c8;--lin2:#ecd2ac;--terra:#c4421c;--terra2:#e39c1f;--bordeaux:#8f1a2f;--orange:#f2861d;--taupe:#8c7464;--olive:#6b7444;--olive2:#8a9161;--wood:#795044;--ink:#45362e}
+:root{--ivory:#fbf1e1;--lin:#f5e3c8;--lin2:#ecd2ac;--terra:#c4421c;--terra2:#e39c1f;--bordeaux:#8f1a2f;--orange:#f2861d;--taupe:#8c7464;--olive:#6b7444;--olive2:#8a9161;--wood:#795044;--walnut:#4e2e20;--ink:#45362e}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -685,6 +685,11 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 }
 
 @media (max-width:859px){#infos .irow:last-child{padding-bottom:clamp(12px,4.6svh,46px)}}
+
+/* Bloc « Notez la date ! » en brun noyer */
+.walnut{background:var(--walnut)!important;color:#f7efe2}
+.walnut .htitle .hand{color:#f3e4cc}
+.walnut .htitle small{color:#e6d3bf}
 </style>
 </head>
 <body>
@@ -935,8 +940,8 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 </section>
 
 <div id="doneCal" hidden>
-<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--olive)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
-<section class="band olive" style="padding-block:30px 34px">
+<svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--walnut)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--ivory)"/></svg>
+<section class="band olive walnut" style="padding-block:30px 34px">
   <div class="wrap">
     <div class="htitle"><div class="hand">Notez la date !</div><small>ajoutez-la à votre agenda</small></div>
     <div class="cal" style="margin-top:0">
@@ -1105,8 +1110,8 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
       const oui = etat[el.dataset.ev].statut === 'oui';
       el.hidden = !oui; el.classList.toggle('firstv', oui && nbOui === 0); if (oui) nbOui++;
     });
-    document.getElementById('doneCal').hidden = nbOui === 0;
-    document.querySelector('#footWave path').setAttribute('fill', nbOui ? 'var(--olive)' : 'var(--ivory)');
+    document.getElementById('doneCal').hidden = true; // bloc « Notez la date ! » retiré
+    document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
     form.hidden = true; document.getElementById('doneIll').hidden = false; document.getElementById('done').hidden = false; document.getElementById('reponse').classList.add('is-done');
     document.getElementById('reponse').scrollIntoView();
   });
