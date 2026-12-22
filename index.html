@@ -1093,7 +1093,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 </script>
 
 <!-- MUSIQUE -->
-<audio id="bgm" src="media/musique.mp3" loop preload="none"></audio>
+<audio id="bgm" src="media/musique.mp3" loop preload="auto" playsinline></audio>
 <button type="button" class="music-btn" id="musicBtn" aria-label="Écouter la musique" aria-pressed="false" hidden><svg class="mz-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="15.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="mz-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 
 <script>
@@ -1118,7 +1118,13 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   if (ouvrir) ouvrir.addEventListener('click', () => {
     if (!audio.paused) return;
     audio.volume = 0.25;
-    const p = audio.play(); if (p && p.catch) p.catch(() => maj(false));
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => {
+      maj(false);
+      // Si le navigateur a refusé, on réessaie au prochain toucher / clic sur la page
+      const relancer = () => { audio.play().catch(() => {}); };
+      document.addEventListener('pointerdown', relancer, { once: true, capture: true });
+    });
   });
   audio.addEventListener('play', () => maj(true));
   audio.addEventListener('pause', () => maj(false));
