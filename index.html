@@ -562,6 +562,31 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 }
 
 @media (max-width:859px) and (max-height:700px){.palm.l,.palm.r{width:36px}}
+
+/* Téléphone : chaque section remplit tout l'écran, chevron en bas, plus visible */
+@media (max-width:859px){
+  .evpage,.evpage.hp{min-height:calc(100vh - 63px);min-height:calc(100lvh - 63px);padding:0;align-items:flex-start}
+  .evpage>.wrap{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 63px);min-height:calc(100svh - 63px);padding-top:14px;padding-bottom:4px;box-sizing:border-box}
+  .evpage>.wrap>.evcard{margin:auto 0;width:100%;box-sizing:border-box}
+  .evpage>.wrap>.chev{margin:10px auto 0}
+  .chev svg{width:28px;height:28px}
+  .chev path{stroke-width:2.2}
+}
+
+@media (max-width:859px){
+  #infos{min-height:calc(100vh - 63px);min-height:calc(100lvh - 63px);padding-block:0!important;box-sizing:border-box}
+  #infos>.wrap{display:flex;flex-direction:column;min-height:calc(100vh - 63px);min-height:calc(100svh - 63px);padding-top:28px;padding-bottom:4px;box-sizing:border-box}
+  #infos>.wrap>.chev{margin:auto auto 0;padding-top:0}
+  #infos>.wrap>.info{margin-bottom:10px}
+}
+
+/* Houppa : familles alignées des deux côtés */
+@media (min-width:860px){
+  .hp .parents{top:42px}
+  .hp .parents div:last-child{padding-top:0}
+  .hp .evcard .bsd{top:14px}
+}
+@media (max-width:370px){.hp .parents{white-space:normal;font-size:11.5px;gap:8px}}
 </style>
 </head>
 <body>
@@ -718,7 +743,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       <div class="kicker">Houppa</div>
       <div class="parents">
         <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
-        <div></div>
+        <div>Mme Jeanette Levy<br>Khammous et Viviane Mimoun</div>
       </div>
       <p class="l">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants</p>
       <div class="evnames2">
