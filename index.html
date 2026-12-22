@@ -458,13 +458,14 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 #reponse.is-done .htitle{display:none}
 #reponse.is-done{padding-top:34px!important}
 .done .done-msg{color:var(--taupe);margin:8px 0 0;line-height:1.6}
-.done-ill{margin:14px auto 2px;width:min(440px,100%,max(120px,calc((100svh - var(--fixe,610px)) * 1.5)))}
+.done-ill{margin:14px auto 2px;width:min(440px,100%,max(var(--mini,300px),calc((100svh - var(--fixe,520px)) * 1.5)))}
 .stamp{display:none!important}
 .done .hand{font-size:46px}
 .donecal{margin-top:18px}
+.donecal-t{font-size:14px;letter-spacing:.18em;font-weight:400}
 .donecal .calitem{padding:9px 0}
 .cal.light{margin-top:4px}
-@media (max-width:859px){.donecal-t{font-size:15px;letter-spacing:.14em}.donecal{margin-top:12px}.done-ill{--fixe:590px}#reponse.is-done{padding-top:16px!important}.done .hand{font-size:42px}.done .done-msg{margin-top:4px}}
+@media (max-width:859px){.donecal-t{font-size:13px;letter-spacing:.16em}.donecal{margin-top:12px}.done-ill{--fixe:560px;--mini:220px}#reponse.is-done{padding-top:16px!important}.done .hand{font-size:42px}.done .done-msg{margin-top:4px}}
 .done-ill[hidden],.done-msg[hidden]{display:none}
 .done-ill img{display:block;width:100%;height:auto}
 @media (min-width:860px){#reponse.is-done .card{max-width:560px;margin-left:auto;margin-right:auto}}
