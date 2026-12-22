@@ -535,6 +535,33 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 
 .music-btn{transition:opacity .2s}
 .music-btn.masque,.music-btn.cache{opacity:0;pointer-events:none}
+
+/* Accueil : plus d'air entre prénoms, date et lieu */
+.hero .date{margin-top:12px}
+.hero .lieu{margin-top:8px}
+@media (min-width:860px){
+  .hero .date{margin-top:16px}
+  .hero .lieu{margin-top:10px}
+  .photoframe img{height:clamp(160px,calc(100vh - 482px),330px)}
+}
+
+/* Téléphone : textes plus espacés, photo plus bas, chevron au bord de la vague */
+@media (max-width:859px){
+  .hero{padding-bottom:4px}
+  .hero>.wrap{flex:1;justify-content:flex-start;gap:clamp(6px,1.5svh,16px)}
+  .hero .date{margin-top:clamp(10px,1.8svh,18px)}
+  .hero .lieu{margin-top:clamp(6px,1.2svh,12px)}
+  .hero .intro-txt{margin-top:clamp(8px,1.6svh,16px)}
+  .hero .photoframe{margin-top:clamp(18px,4svh,40px)}
+  .hero>.wrap>.chev{margin-top:auto;margin-bottom:0}
+}
+
+@media (max-width:859px){
+  .hero{min-height:calc(100svh - 63px - 28px - 14px)}
+  .palm.l,.palm.r{width:48px}
+}
+
+@media (max-width:859px) and (max-height:700px){.palm.l,.palm.r{width:36px}}
 </style>
 </head>
 <body>
