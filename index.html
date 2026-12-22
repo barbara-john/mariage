@@ -392,6 +392,16 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .hero>.wrap>*{width:100%}
   .hero .photoframe{margin-top:clamp(10px,2.2svh,26px)}
 }
+
+/* Téléphone : chaque carton centré dans sa partie colorée, sous la barre */
+@media (max-width:859px){
+  .evpage,.evpage.hp{min-height:calc(100svh - 63px);padding:16px 0;align-items:center;scroll-margin-top:63px;box-sizing:border-box}
+}
+
+@media (max-width:859px){
+  .evpage .spark{top:10px!important;bottom:auto!important;width:20px!important;z-index:0}
+  .evpage .evcard{z-index:1}
+}
 </style>
 </head>
 <body>
