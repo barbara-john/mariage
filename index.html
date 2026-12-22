@@ -895,6 +895,19 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 #reponse .htitle .hand{font-size:28px}
 #reponse:not(.is-done) #events .q{padding-bottom:6px}
 }
+@media (max-width:859px){
+body.rep-done #reponse.is-done{padding-top:8px!important;padding-bottom:6px!important}
+body.rep-done #reponse.is-done .card{padding-top:12px;padding-bottom:12px}
+body.rep-done .done .hand{font-size:38px}
+body.rep-done .done-ill{width:min(255px,100%,max(170px,calc((100svh - 600px) * 1.5)));margin-top:8px}
+body.rep-done .donecal{margin-top:8px}
+body.rep-done .donecal .calitem{padding:6px 0}
+body.rep-done .done button{margin-top:8px}
+body.rep-done footer{padding-block:8px calc(64px + env(safe-area-inset-bottom,0px))}
+body.rep-done footer img{width:44px}
+body.rep-done footer .hand{font-size:28px;margin-top:0}
+body.rep-done footer p{font-size:10.5px;margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -1332,7 +1345,7 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
     document.getElementById('doneCal2').hidden = nbOui2 === 0;
     document.getElementById('doneCal').hidden = true; // bloc « Notez la date ! » retiré
     document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
-    form.hidden = true; document.getElementById('doneIll').hidden = false; document.getElementById('done').hidden = false; document.getElementById('reponse').classList.add('is-done');
+    form.hidden = true; document.getElementById('doneIll').hidden = false; document.getElementById('done').hidden = false; document.getElementById('reponse').classList.add('is-done'); document.body.classList.add('rep-done');
     document.getElementById('reponse').scrollIntoView();
   });
 
@@ -1347,7 +1360,7 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 
   document.getElementById('again').addEventListener('click', () => {
     form.reset(); raz(); rendre();
-    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; document.querySelector('.done-msg').hidden = false; form.hidden = false; document.getElementById('reponse').classList.remove('is-done');
+    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; document.querySelector('.done-msg').hidden = false; form.hidden = false; document.getElementById('reponse').classList.remove('is-done'); document.body.classList.remove('rep-done');
     document.getElementById('doneCal').hidden = true; document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
   });
 }
