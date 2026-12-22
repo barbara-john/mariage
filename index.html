@@ -867,6 +867,34 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 #form #message{min-height:36px;height:36px}
 #form .send{margin-top:9px;padding:9px}
 }
+@media (min-width:860px){
+#reponse:not(.is-done){min-height:calc(100vh - 84px);box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:22px!important}
+#reponse:not(.is-done)>.wrap{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+#reponse:not(.is-done) .card{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box}
+#reponse:not(.is-done) #form{flex:1;display:flex;flex-direction:column}
+#reponse:not(.is-done) #events{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:clamp(6px,calc((100vh - 580px)/14),20px) 0}
+#reponse:not(.is-done) #events .q{margin-top:0}
+}
+@media (min-width:860px){
+#reponse:not(.is-done) #events .q,#reponse:not(.is-done) #events+.q{padding-top:clamp(6px,calc((100vh - 580px)/12),20px)}
+#reponse:not(.is-done) #form .choice button{padding:clamp(5px,calc((100vh - 580px)/28),11px) 18px;font-size:clamp(14px,calc(12px + 0.3vh),16px)}
+#reponse:not(.is-done) #form .q h4{font-size:clamp(21px,calc(16px + 1vh),26px)}
+#reponse:not(.is-done) #form .q .sub{font-size:clamp(13px,calc(11px + .35vh),15px);margin-bottom:clamp(5px,calc((100vh - 580px)/40),10px)}
+#reponse:not(.is-done) #form #nom{padding:clamp(8px,calc((100vh - 580px)/28),12px) 14px}
+#reponse:not(.is-done) #form #message{height:clamp(36px,calc(36px + (100vh - 580px)/6),80px)}
+#reponse:not(.is-done) #form .send{padding:clamp(9px,calc((100vh - 580px)/24),14px)}
+#reponse:not(.is-done) .card{padding:clamp(12px,calc((100vh - 580px)/10),28px) 26px}
+}
+@media (max-width:859px){
+#reponse:not(.is-done){min-height:calc(100lvh - 63px + 20px);box-sizing:border-box;padding-top:22px!important;padding-bottom:0!important}
+#reponse:not(.is-done)>.wrap{min-height:calc(100svh - 63px - 22px - 14px);display:flex;flex-direction:column;box-sizing:border-box}
+#reponse:not(.is-done) .card{flex:1;display:flex;flex-direction:column}
+#reponse:not(.is-done) #form{flex:1;display:flex;flex-direction:column}
+#reponse:not(.is-done) #events{flex:1;display:flex;flex-direction:column;justify-content:space-between;margin:6px 0}
+#reponse:not(.is-done) #events .q{margin-top:0}
+#reponse .htitle .hand{font-size:28px}
+#reponse:not(.is-done) #events .q{padding-bottom:6px}
+}
 </style>
 </head>
 <body>
