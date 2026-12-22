@@ -1110,6 +1110,13 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     if (audio.paused) { audio.volume = 0.25; const p = audio.play(); if (p && p.catch) p.catch(() => maj(false)); }
     else audio.pause();
   });
+  // La musique démarre d'elle-même quand l'invité clique sur « Voir l'invitation »
+  const ouvrir = document.getElementById('openEnv');
+  if (ouvrir) ouvrir.addEventListener('click', () => {
+    if (!audio.paused) return;
+    audio.volume = 0.25;
+    const p = audio.play(); if (p && p.catch) p.catch(() => maj(false));
+  });
   audio.addEventListener('play', () => maj(true));
   audio.addEventListener('pause', () => maj(false));
   audio.addEventListener('error', () => { maj(false); });
