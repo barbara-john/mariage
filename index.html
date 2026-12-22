@@ -258,7 +258,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 .env{background:var(--lin);overflow:hidden}
 .fd{position:absolute;pointer-events:none;display:block;height:auto}
 .fd-hg{top:0;left:0;width:min(70vw,58vh)}
-.fd-hd{top:0;right:0;width:min(25vw,21vh)}
+.fd-hd{top:0;right:0;width:min(32vw,27vh)}
 .fd-bg{bottom:0;left:0;width:min(17vw,14vh)}
 .fd-bd{bottom:0;right:0;width:min(80vw,66vh)}
 .env .land{background:none;border-radius:0;padding:24px 16px;max-width:520px;position:relative;z-index:1}
@@ -586,7 +586,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 @media (min-width:860px){
   .hero .date{margin-top:16px}
   .hero .lieu{margin-top:10px}
-  .photoframe img{height:clamp(160px,calc(100vh - 482px),330px)}
+  .photoframe img{height:clamp(200px,calc(100vh - 440px),360px)}
 }
 
 /* Téléphone : textes plus espacés, photo plus bas, chevron au bord de la vague */
@@ -735,6 +735,9 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 .walnut .htitle small{color:#e6d3bf}
 @media (min-width:860px){#reponse.is-done{padding-top:12px!important;padding-bottom:20px!important}#reponse.is-done .card{padding-top:14px;padding-bottom:14px}.done .hand{font-size:40px}.done-ill{--mini:170px;--fixe:505px;margin-top:10px}.donecal{margin-top:12px}.donecal .calitem{padding:6px 0}.done button{margin-top:10px}}
 .donecal-t{font-size:11.5px!important;letter-spacing:.2em!important;font-weight:400!important;color:var(--taupe)!important}
+.hero .palm.l{bottom:-25px!important}.hero .palm.r{bottom:17px!important}
+@media (max-width:859px){.hero .palm.l{bottom:-19px!important}.hero .palm.r{bottom:6px!important}}
+.hero{overflow:visible;overflow-x:clip}
 </style>
 </head>
 <body>
@@ -775,7 +778,7 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 <div class="env" id="env">
   <!-- fond : formes aux quatre coins -->
   <svg class="fd fd-hg" viewBox="0 0 600 560" preserveAspectRatio="xMinYMin meet" aria-hidden="true"><path d="M0 0H480C430 40 300 30 210 70C140 100 120 180 108 270C98 345 55 395 0 422Z" fill="#c22a0e"/><path d="M560 0C520 60 420 95 300 88C200 82 110 70 62 120C20 170 80 250 105 320C130 400 80 470 0 545" fill="none" stroke="#8a8040" stroke-width="2.4"/></svg>
-  <svg class="fd fd-hd" viewBox="0 0 211 215" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M120 0H211V120C170 150 120 225 50 205C-10 185 10 120 60 70C90 40 110 20 120 0Z" fill="#f0a30c"/></svg>
+  <svg class="fd fd-hd" viewBox="0 0 211 215" preserveAspectRatio="xMaxYMin meet" aria-hidden="true"><path d="M58 0H211V168C196 178 178 170 170 150C161 127 152 108 124 100C94 92 66 86 52 62C40 41 44 16 58 0Z" fill="#f0a30c"/></svg>
   <svg class="fd fd-bg" viewBox="0 0 145 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M0 0C80 0 145 60 145 150H0Z" fill="#f0a30c"/></svg>
   <svg class="fd fd-bd" viewBox="0 0 681 457" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M210 457C300 400 360 360 450 340C560 315 600 200 681 135V457Z" fill="#a90e2a"/><path d="M10 457C120 380 200 320 260 290C330 255 430 230 490 160C540 100 600 30 681 5" fill="none" stroke="#8a8040" stroke-width="2.4"/></svg>
   <div class="land">
