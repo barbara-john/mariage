@@ -635,6 +635,21 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 
 /* Accueil : le & dans la même police fine que les prénoms (couleur olive conservée) */
 .hero .names .and{font:300 1em/1 'Josefin Sans',system-ui,sans-serif;margin:0 .5em 0 .3em}
+
+/* Houppa : pensée pour les grands-parents */
+.hp .memo{margin:14px auto 0;max-width:34ch;font:italic 500 16px/1.4 'Cormorant Garamond',Georgia,serif;color:var(--taupe)}
+.hp .memo+.note.oneline{margin-top:6px}
+@media (min-width:860px){.hp .memo{max-width:none;margin-top:10px;font-size:16.5px}}
+
+@media (max-width:859px){
+  .hp .memo{max-width:none;font-size:14.5px;line-height:1.35;margin-top:10px}
+  .hp .evcard{padding:24px 16px 18px}
+  .hp .parents{margin:10px 0 8px;line-height:1.55}
+  .hp .evnames2{margin:10px 0 2px}
+  .hp .orn{margin-block:8px}
+  .hp .hp-info p.l{margin-top:8px!important}
+  .hp .go{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -807,6 +822,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <div><p class="l" style="margin-top:12px">Sur la plage <b>Playa Chica</b></p>
         <p class="l small hp-sub">100 avenue du Général de Gaulle<br>06210 Mandelieu-la-Napoule</p></div>
       </div>
+      <p class="memo">Une tendre pensée pour nos grands-parents, qui seront toujours présents dans nos cœurs.</p>
       <p class="note oneline">La cérémonie sera suivie du dîner et de la soirée.</p>
       <div class="go">
         <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
