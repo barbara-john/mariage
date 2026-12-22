@@ -925,7 +925,10 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   const env = document.getElementById('env');
   let ouverte = false;
   try { ouverte = sessionStorage.getItem('enveloppe') === '1'; } catch (e) {}
-  if (ouverte) env.hidden = true;
+  // On revient toujours sur l'écran d'accueil (compte à rebours) au chargement / rafraîchissement
+  ouverte = false;
+  try { history.scrollRestoration = 'manual'; if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  window.scrollTo(0, 0);
   document.getElementById('openEnv').addEventListener('click', () => {
     env.classList.add('open');
     try { sessionStorage.setItem('enveloppe', '1'); } catch (e) {}
@@ -1161,7 +1164,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 <script>
 // Si la page s'ouvre sur une section (#infos…), on s'y recale une fois les polices chargées
 (() => {
-  const recaler = () => { const h = location.hash; if (!h || h.length < 2) return; const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+  const recaler = () => { return; const h = location.hash; if (!h || h.length < 2) return; const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(recaler, 30));
   addEventListener('load', () => setTimeout(recaler, 30));
 })();
