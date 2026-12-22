@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
 <title>Barbara &amp; John · Juin 2027</title>
 <meta name="description" content="Barbara & John se marient les 23 et 24 juin 2027 sur la Côte d'Azur.">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -650,6 +651,29 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .hp .hp-info p.l{margin-top:8px!important}
   .hp .go{margin-top:10px}
 }
+
+/* Pas de détection automatique des adresses / dates par le navigateur du téléphone */
+a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data-detectors:"],.evcard a:not(.pill):not(.chev){color:inherit!important;text-decoration:none!important;pointer-events:none;border:0!important;background:none!important;font:inherit!important}
+
+/* Téléphone : Infos pratiques tient sur l'écran */
+@media (max-width:859px){
+  #infos>.wrap{padding-top:16px}
+  #infos .htitle{margin-bottom:12px}
+  #infos .htitle .hand{font-size:clamp(26px,7.6vw,32px)}
+  #infos .info{padding:4px 16px}
+  #infos .irow{padding:12px 0}
+  #infos .irow h3{margin-bottom:8px!important}
+  #infos .irow p{font-size:13.5px;line-height:1.55}
+  #infos .irow p+p{margin-top:7px}
+  #infos .irow b{font-size:14px;line-height:1.55}
+  #infos>.wrap>.info{margin-bottom:6px}
+}
+
+/* Téléphone : l'étoile de la houppa passe en bas, pour ne plus toucher le carton */
+@media (max-width:859px){
+  .evpage.hp .spark{bottom:auto!important;top:calc(100vh - 63px - 44px)!important;top:calc(100svh - 63px - 44px)!important;left:9%!important}
+}
+@media (max-width:859px) and (max-height:720px){.evpage.hp .spark{display:none}}
 </style>
 </head>
 <body>
@@ -766,7 +790,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       <p class="l">le <b>mardi 8 juin 2027</b></p>
       <p class="l">à <b>14h30</b> précises</p>
       <p class="l">à la <b>mairie du 16<sup>e</sup></b></p>
-      <p class="l small">71 avenue Henri-Martin<br>75016 Paris</p>
+      <p class="l small">71⁠ avenue Henri-Martin<br>75⁠016 Paris</p>
       <div class="go">
         <a class="pill" href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
@@ -806,7 +830,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       <div class="kicker">Houppa</div>
       <div class="parents">
         <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
-        <div>Mme Jeanette Levy<br>Khammous et Viviane Mimoun</div>
+        <div>Mme Jeanette Levy<br>Viviane et Khammous Mimoun</div>
       </div>
       <p class="l">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants</p>
       <div class="evnames2">
@@ -820,7 +844,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <div><p class="l" style="margin-top:12px">le <b>jeudi 24 juin 2027</b> à <b>17h00</b></p>
         <p class="l small hp-sub">19 Sivan 5787<br><span lang="he" dir="rtl">י״ט בסיוון תשפ״ז</span></p></div>
         <div><p class="l" style="margin-top:12px">Sur la plage <b>Playa Chica</b></p>
-        <p class="l small hp-sub">100 avenue du Général de Gaulle<br>06210 Mandelieu-la-Napoule</p></div>
+        <p class="l small hp-sub">10⁠0 avenue du Général de Gaulle<br>06⁠210 Mandelieu-la-Napoule</p></div>
       </div>
       <p class="memo">Une tendre pensée pour nos grands-parents disparus, qui seront toujours présents dans nos cœurs.</p>
       <p class="note oneline">La cérémonie sera suivie du dîner et de la soirée.</p>
