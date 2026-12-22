@@ -442,6 +442,99 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .hero>.wrap{gap:clamp(3px,0.8svh,10px)}
   .hero .photoframe{margin-top:clamp(6px,1.4svh,16px)}
 }
+
+/* Carte de confirmation */
+#reponse.is-done .intro{display:none}
+#reponse.is-done .htitle{margin-bottom:22px}
+.done .done-msg{color:var(--taupe);margin:8px 0 0;line-height:1.6}
+.done-ill{margin:18px auto 4px;width:min(440px,100%)}
+.done-ill[hidden]{display:none}
+.done-ill img{display:block;width:100%;height:auto}
+@media (min-width:860px){#reponse.is-done .card{max-width:560px;margin-left:auto;margin-right:auto}}
+
+@media (min-width:860px){
+  #reponse.is-done>.wrap{max-width:640px}
+  #reponse.is-done .card{max-width:none}
+  /* Accueil : photo plus grande, texte d'invitation sur une ligne */
+  .hero .br-desk{display:none}
+  .hero .intro-txt{max-width:none;white-space:nowrap}
+  .photoframe img{height:clamp(170px,calc(100vh - 462px),330px)}
+}
+
+@media (min-width:860px){.rsvp{scroll-margin-top:84px}}
+@media (max-width:859px){.done .done-msg{font-size:clamp(12.5px,3.5vw,15px)}}
+
+/* Flèche : plus d'air sous les boutons, flèche sur Infos pratiques */
+.evcard .downarrow{margin-top:18px}
+@media (min-width:860px){.evcard .downarrow{margin-top:16px}}
+.da-row{display:flex;justify-content:center;margin-top:14px}
+.da-row .downarrow{margin:0}
+
+@media (min-width:860px) and (max-height:720px){
+  .evpage .evcard{padding-top:16px;padding-bottom:10px}
+  .evpage .evcard .ic.big{width:66px;height:66px;margin-bottom:4px}
+}
+
+@media (min-width:860px){
+  #infos{padding-block:22px 20px!important;min-height:calc(100vh - 84px);box-sizing:border-box}
+  #infos .htitle{margin-bottom:16px}
+  #infos .irow{padding:12px 0}
+  #infos .da-row{margin-top:10px}
+}
+
+/* Chevron commun vers la section suivante */
+.chev{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:14px auto 0;text-decoration:none;-webkit-tap-highlight-color:transparent;background:none;border:0}
+.chev svg{width:20px;height:20px;transition:transform .2s}
+.chev:hover svg{transform:translateY(3px)}
+.chev:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}
+.chev.brun{color:var(--wood)}
+.chev.creme{color:var(--ivory)}
+.evpage>.wrap>.chev{margin-top:12px}
+.hero .chev{margin-top:6px}
+@media (min-width:860px){
+  .evpage{padding:12px 0 8px;flex-direction:column;justify-content:center}
+  .evpage .evcard{height:clamp(460px,calc(100vh - 84px - 92px),560px)}
+}
+@media (max-width:859px){
+  .evpage,.evpage.hp{padding:12px 0 8px}
+  .hero>.wrap>.chev{width:48px}
+}
+
+/* Bloc texte de l'invitation (#accueil) */
+.hero .hand.big{font-size:clamp(46px,13vw,58px);line-height:1.05}
+.hero .names{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,22px);margin:6px 0 4px;padding-left:0;font:300 clamp(18px,5.2vw,30px)/1.1 'Josefin Sans',system-ui,sans-serif;letter-spacing:.2em;color:var(--wood)}
+.hero .names::before,.hero .names::after{content:'';flex:0 0 clamp(22px,7vw,86px);height:1px;background:var(--terra2);opacity:.85}
+.hero .names .and{font:500 .9em/1 'Jost',system-ui,sans-serif;color:var(--olive);margin:0 .35em 0 .15em;letter-spacing:0}
+.hero .date{font:600 clamp(14px,4.2vw,21px)/1.2 'Josefin Sans',system-ui,sans-serif;letter-spacing:.16em;color:var(--wood);margin-top:6px}
+.hero .lieu{font:400 clamp(24px,7vw,32px)/1.2 'Pinyon Script',cursive;color:var(--wood);margin-top:2px}
+.hero .intro-txt{color:var(--wood);font:400 clamp(14px,4vw,17px)/1.5 'Jost',system-ui,sans-serif;margin:6px auto 0;max-width:34ch;white-space:normal}
+.hero .br-desk{display:none}
+@media (min-width:860px){
+  .hero .hand.big{font-size:76px}
+  .hero .names{font-size:30px;margin-top:2px}
+  .hero .intro-txt{max-width:none;white-space:nowrap}
+}
+
+.hero .names{gap:0}
+.hero .names::before{margin-right:clamp(12px,3.4vw,26px)}
+.hero .names::after{margin-left:clamp(6px,2.4vw,20px)}
+.hero .names .and{margin:0 .45em 0 .25em}
+
+/* Bouton musique */
+.music-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:25;width:44px;height:44px;border-radius:50%;background:var(--ivory);border:1px solid var(--wood);color:var(--wood);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 14px -6px rgba(69,54,46,.45);-webkit-tap-highlight-color:transparent}
+.music-btn[hidden]{display:none}
+.music-btn svg{width:20px;height:20px}
+.music-btn .mz-pause{display:none}
+.music-btn.is-playing .mz-play{display:none}
+.music-btn.is-playing .mz-pause{display:block}
+.music-btn:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+@media (max-width:859px){
+  .music-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px}
+  .music-btn.cache{opacity:0;pointer-events:none}
+}
+
+.music-btn{transition:opacity .2s}
+.music-btn.masque,.music-btn.cache{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -540,7 +633,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     <div class="lieu">sur la Côte d'Azur</div>
     <p class="intro-txt">Nous avons la joie de vous inviter à célébrer<br class="br-desk"> notre mariage, et comptons sur votre présence.</p>
     <div class="photoframe"><img src="couple.webp" alt="Barbara et John enlacés face au coucher de soleil" width="1540" height="1021"></div>
-    <a class="downarrow" href="#ev-mairie" aria-label="Aller à la cérémonie civile"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="chev brun" href="#ev-mairie" aria-label="Aller à la cérémonie civile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </header>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin)"/></svg>
@@ -563,8 +656,8 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="downarrow" href="#ev-henne" aria-label="Aller au henné"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
+    <a class="chev creme" href="#ev-henne" aria-label="Aller au henné"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -584,8 +677,8 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Villa%20Djunah%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Djunah%20Juan-les-Pins" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="downarrow" href="#ev-houppa" aria-label="Aller à la houppa et à la soirée"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
+    <a class="chev brun" href="#ev-houppa" aria-label="Aller à la houppa et à la soirée"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -619,8 +712,8 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="downarrow" href="#infos" aria-label="Aller aux infos pratiques"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
+    <a class="chev creme" href="#infos" aria-label="Aller aux infos pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -642,6 +735,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <p>La houppa et la soirée se dérouleront <span class="k">les pieds dans le sable</span>. Pensez à des <span class="k">sandales</span> ou à des chaussures à <span class="k">talons larges</span>, et à une <span class="k">petite veste</span> pour la soirée.</p>
       </div>
     </div>
+    <a class="chev brun" href="#reponse" aria-label="Aller au formulaire de réponse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
 
@@ -680,7 +774,8 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
       <div class="done" id="done" hidden>
         <div class="hand" id="doneTitle">Merci !</div>
         <p class="err" id="doneWarn" hidden>Votre réponse n’a pas pu être envoyée. Merci de vérifier votre connexion et de cliquer sur « Envoyer une autre réponse » pour réessayer.</p>
-        <p>Votre réponse est bien enregistrée.<br>Nous avons hâte de partager ces moments avec vous.</p>
+        <p class="done-msg">Votre réponse est bien enregistrée.<br>Nous avons hâte de partager ces moments avec vous.</p>
+        <div class="done-ill" id="doneIll"><img src="merci.webp" alt="Barbara et John enlacés, assis sur un tapis" width="1100" height="733" loading="lazy"></div>
         <button type="button" id="again">Envoyer une autre réponse</button>
       </div>
     </div>
@@ -847,7 +942,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     envoyer()
       .catch(() => new Promise(res => setTimeout(res, 3000)).then(envoyer))
       .then(() => { try { localStorage.removeItem('reponse_en_attente'); } catch (e) {} })
-      .catch(() => { document.getElementById('doneWarn').hidden = false; });
+      .catch(() => { document.getElementById('doneWarn').hidden = false; document.getElementById('doneIll').hidden = true; });
     // Remerciement immédiat, sans attendre le serveur
     document.getElementById('doneTitle').textContent = 'Merci ' + nom.split(/\s+/)[0] + ' !';
     let nbOui = 0;
@@ -857,7 +952,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     });
     document.getElementById('doneCal').hidden = nbOui === 0;
     document.querySelector('#footWave path').setAttribute('fill', nbOui ? 'var(--olive)' : 'var(--ivory)');
-    form.hidden = true; document.getElementById('done').hidden = false;
+    form.hidden = true; document.getElementById('doneIll').hidden = false; document.getElementById('done').hidden = false; document.getElementById('reponse').classList.add('is-done');
     document.getElementById('reponse').scrollIntoView();
   });
 
@@ -872,10 +967,72 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 
   document.getElementById('again').addEventListener('click', () => {
     form.reset(); raz(); rendre();
-    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; form.hidden = false;
+    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; form.hidden = false; document.getElementById('reponse').classList.remove('is-done');
     document.getElementById('doneCal').hidden = true; document.querySelector('#footWave path').setAttribute('fill', 'var(--ivory)');
   });
 }
+</script>
+
+<!-- MUSIQUE -->
+<audio id="bgm" src="media/musique.mp3" loop preload="none"></audio>
+<button type="button" class="music-btn" id="musicBtn" aria-label="Écouter la musique" aria-pressed="false" hidden><svg class="mz-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="15.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="mz-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+
+<script>
+(() => {
+  const audio = document.getElementById('bgm'), btn = document.getElementById('musicBtn'), env = document.getElementById('env');
+  if (!audio || !btn) return;
+  audio.volume = 0.25;
+  const montrer = () => { if (!env || env.hidden) btn.hidden = false; };
+  montrer();
+  if (env) new MutationObserver(() => { montrer(); setTimeout(() => window.dispatchEvent(new Event('scroll')), 50); }).observe(env, { attributes: true, attributeFilter: ['hidden'] });
+  const maj = (joue) => {
+    btn.classList.toggle('is-playing', joue);
+    btn.setAttribute('aria-pressed', joue ? 'true' : 'false');
+    btn.setAttribute('aria-label', joue ? 'Mettre la musique en pause' : 'Écouter la musique');
+  };
+  btn.addEventListener('click', () => {
+    if (audio.paused) { audio.volume = 0.25; const p = audio.play(); if (p && p.catch) p.catch(() => maj(false)); }
+    else audio.pause();
+  });
+  audio.addEventListener('play', () => maj(true));
+  audio.addEventListener('pause', () => maj(false));
+  audio.addEventListener('error', () => { maj(false); });
+  // Le bouton s'efface seulement s'il passe sur un vrai texte ou une commande
+  let textes = null;
+  const collecter = () => {
+    textes = [];
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() && !btn.contains(n) && !n.parentElement.closest('script,style,#env') ? 1 : 2 });
+    while (w.nextNode()) textes.push(w.currentNode);
+  };
+  let tick = false;
+  const croise = (r, b) => r.width && r.height && !(r.right < b.left - 6 || r.left > b.right + 6 || r.bottom < b.top - 6 || r.top > b.bottom + 6);
+  const verifier = () => {
+    tick = false;
+    if (!textes) collecter();
+    const b = btn.getBoundingClientRect();
+    let touche = [...document.querySelectorAll('button:not(#musicBtn), input:not([type=hidden]), textarea, select, a.pill, .chev, .menu:not([hidden])')].some(e => e.offsetParent !== null && croise(e.getBoundingClientRect(), b));
+    if (!touche) {
+      const rg = document.createRange();
+      for (const n of textes) {
+        const pe = n.parentElement; if (!pe || pe.offsetParent === null) continue;
+        if (!croise(pe.getBoundingClientRect(), b)) continue;
+        rg.selectNodeContents(n);
+        if ([...rg.getClientRects()].some(r => croise(r, b))) { touche = true; break; }
+      }
+    }
+    btn.classList.toggle('masque', touche);
+  };
+  const planifier = () => { if (!tick) { tick = true; requestAnimationFrame(verifier); } };
+  addEventListener('scroll', planifier, { passive: true });
+  addEventListener('resize', planifier);
+  setTimeout(verifier, 300);
+  // Pendant la saisie dans le formulaire (clavier ouvert), le bouton s'efface aussi
+  const form = document.getElementById('form');
+  if (form) {
+    form.addEventListener('focusin', e => { if (e.target.matches('input,textarea')) btn.classList.add('cache'); });
+    form.addEventListener('focusout', () => btn.classList.remove('cache'));
+  }
+})();
 </script>
 </body>
 </html>
