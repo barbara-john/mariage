@@ -350,6 +350,21 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .palm.l,.palm.r{width:54px;bottom:2px}
   .palm.l{left:10px}.palm.r{right:10px}
 }
+
+/* Menu téléphone (nouveau) */
+.menu{justify-content:flex-start;align-items:stretch;gap:0;padding:28px 26px 40px;overflow-y:auto;overflow-x:hidden}
+.menu .close{top:18px;right:18px;width:40px;height:40px;padding:6px;color:var(--wood)}
+.menu .close svg{width:100%;height:100%}
+.menu .m-logo{display:block;width:76px;height:auto;margin:6px auto 26px}
+.menu .m-list a{display:flex;align-items:center;gap:14px;padding:16px 2px;border-bottom:1px solid var(--lin2);font:600 28px/1.15 'Cormorant Garamond',Georgia,serif;color:#5b3426;text-decoration:none}
+.menu .dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
+.menu .m-t{flex:1}
+.menu .m-d{font:500 17px 'Cormorant Garamond',Georgia,serif;color:var(--taupe);margin-right:18px}
+.menu .ar{width:22px;height:22px;flex:0 0 22px;color:var(--wood)}
+.menu .m-cta{display:block;margin:34px 0 0;padding:15px 20px;border-radius:999px;background:var(--terra);color:var(--ivory);text-align:center;font:600 23px 'Cormorant Garamond',Georgia,serif;text-decoration:none}
+.menu .m-deco{position:absolute;bottom:0;pointer-events:none}
+.menu .m-deco.l{left:0;width:46%}
+.menu .m-deco.r{right:0;width:30%;bottom:14px}
 </style>
 </head>
 <body>
@@ -422,13 +437,18 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
 </div></div>
 
 <nav class="menu" id="menu" hidden>
-  <button class="close" id="closeMenu" type="button" aria-label="Fermer">×</button>
-  <a href="#accueil">Accueil</a>
-  <a href="#ev-mairie">La mairie</a>
-  <a href="#ev-henne">Le henné</a>
-  <a href="#ev-houppa">Houppa</a>
-  <a href="#infos">Infos pratiques</a>
-  <a href="#reponse">Votre réponse</a>
+  <button class="close" id="closeMenu" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <img class="m-logo" src="logo.png" alt="Barbara &amp; John">
+  <div class="m-list">
+    <a href="#accueil"><span class="m-t">Accueil</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#ev-mairie"><i class="dot" style="background:var(--terra)"></i><span class="m-t">La mairie</span><span class="m-d">8 juin</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#ev-henne"><i class="dot" style="background:var(--terra2)"></i><span class="m-t">Le henné</span><span class="m-d">23 juin</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#ev-houppa"><i class="dot" style="background:var(--bordeaux)"></i><span class="m-t">Houppa</span><span class="m-d">24 juin</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="#infos"><span class="m-t">Infos pratiques</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <a class="m-cta" href="#reponse">Confirmer ma présence</a>
+  <svg class="m-deco l" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 10C40 0 60 40 90 60s70 0 110 30" fill="none" stroke="var(--olive)" stroke-width="1.6"/></svg>
+  <svg class="m-deco r" viewBox="0 0 160 70" aria-hidden="true"><path d="M0 68C30 40 50 40 80 34S130 10 160 4" fill="none" stroke="var(--terra2)" stroke-width="1.6"/></svg>
 </nav>
 
 <!-- ACCUEIL -->
