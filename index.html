@@ -402,6 +402,46 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
   .evpage .spark{top:10px!important;bottom:auto!important;width:20px!important;z-index:0}
   .evpage .evcard{z-index:1}
 }
+
+/* Liens vers la section suivante */
+.evcard .evnext,.hp .evnext{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;padding:8px 12px;min-height:44px;box-sizing:border-box;background:none;border:0;font:400 15px/1.2 'Jost',system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:var(--wood);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.evnext-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(121,80,68,.55)}
+.evnext-a{font-size:15px;line-height:1}
+.evnext:hover .evnext-t{text-decoration-color:var(--wood)}
+@media (max-width:859px){.evcard .evnext,.hp .evnext{font-size:14px;margin-top:8px}}
+#infos{scroll-margin-top:63px}
+@media (min-width:860px){#infos{scroll-margin-top:84px}}
+
+@media (min-width:860px){.evcard .evnext,.hp .evnext{margin-top:6px;padding:6px 12px;min-height:36px}}
+
+/* Flèche ronde pour passer à la section suivante */
+.downarrow{align-self:center;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:10px auto 0;color:var(--wood);text-decoration:none;-webkit-tap-highlight-color:transparent;background:none}
+.downarrow .da-c{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.2px solid var(--wood);border-radius:50%;background:transparent;box-sizing:border-box;transition:transform .2s}
+.downarrow svg{width:18px;height:18px}
+.downarrow:hover .da-c{transform:translateY(2px)}
+.downarrow:focus-visible{outline:2px solid var(--terra);outline-offset:2px;border-radius:50%}
+.hero .downarrow{width:48px;margin-top:8px}
+.evcard .downarrow{margin-top:6px}
+@media (min-width:860px){
+  .photoframe img{height:clamp(120px,calc(100vh - 536px),265px)}
+}
+@media (max-width:859px){
+  .hero .downarrow{margin-top:2px}
+}
+
+/* Ajustements flèche : accueil et cartons tiennent dans l'écran */
+@media (min-width:860px){
+  .hero{padding-bottom:6px}
+  .hero .downarrow{margin-top:4px}
+  .photoframe img{height:clamp(120px,calc(100vh - 508px),265px)}
+  .evcard .downarrow{width:44px;height:44px;margin-top:0}
+  .evpage .evcard{padding-bottom:14px}
+}
+@media (max-width:859px){
+  .hero{padding-top:28px;padding-bottom:70px}
+  .hero>.wrap{gap:clamp(3px,0.8svh,10px)}
+  .hero .photoframe{margin-top:clamp(6px,1.4svh,16px)}
+}
 </style>
 </head>
 <body>
@@ -500,6 +540,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
     <div class="lieu">sur la Côte d'Azur</div>
     <p class="intro-txt">Nous avons la joie de vous inviter à célébrer<br class="br-desk"> notre mariage, et comptons sur votre présence.</p>
     <div class="photoframe"><img src="couple.webp" alt="Barbara et John enlacés face au coucher de soleil" width="1540" height="1021"></div>
+    <a class="downarrow" href="#ev-mairie" aria-label="Aller à la cérémonie civile"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </header>
 <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:var(--terra)"><path d="M0 -4 H400 V10 Q375 28 350 10 T300 10 T250 10 T200 10 T150 10 T100 10 T50 10 T0 10Z" fill="var(--lin)"/></svg>
@@ -522,7 +563,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="evnext" href="#ev-henne">Le henné ↓</a>
+      <a class="downarrow" href="#ev-henne" aria-label="Aller au henné"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -543,7 +584,7 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Villa%20Djunah%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Djunah%20Juan-les-Pins" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="evnext" href="#ev-houppa">Houppa &amp; soirée ↓</a>
+      <a class="downarrow" href="#ev-houppa" aria-label="Aller à la houppa et à la soirée"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -578,13 +619,13 @@ footer p{margin:2px 0 0;font-size:13px;letter-spacing:.18em;text-transform:upper
         <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps</a>
       </div>
-      <a class="evnext" href="#infos">Infos pratiques ↓</a>
+      <a class="downarrow" href="#infos" aria-label="Aller aux infos pratiques"><span class="da-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v11M7 12.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
 </section>
 
 <!-- INFOS PRATIQUES -->
-<section class="band infos" id="infos" style="scroll-margin-top:62px;padding-block:44px">
+<section class="band infos" id="infos" style="padding-block:44px">
   <div class="wrap">
     <div class="htitle"><div class="hand">Infos pratiques</div></div>
     <div class="info">
