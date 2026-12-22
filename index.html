@@ -763,6 +763,22 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
   .hero .date{margin-top:10px!important}.hero .lieu{margin-top:4px!important}
   .hero .intro-txt{margin-top:6px}
 }
+#events .q.manque .choice button{border-color:var(--terra)}
+#events .q.manque h4::after{content:" · réponse obligatoire";font:400 11px 'Josefin Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);vertical-align:middle}
+@media (min-width:860px){
+#reponse:not(.is-done)>.wrap{max-width:none}
+#reponse:not(.is-done) .card{max-width:830px;margin-left:auto;margin-right:auto;padding:22px 24px 24px}
+#form label.f{margin-bottom:6px;font-size:11px}
+#form input[type=text]{padding:8px 14px}
+#form .q{margin-top:10px}
+#events .q,#events+.q{padding-top:10px}
+#form .q h4{font-size:24px}
+#form .q .sub{margin:1px 0 8px;font-size:14px}
+#form .choice{grid-template-columns:1fr 1fr;gap:12px}
+#form .choice button{padding:7px 18px;font-size:14.5px}
+#form textarea{min-height:70px}
+#form .send{margin-top:14px;padding:12px}
+}
 </style>
 </head>
 <body>
@@ -1122,6 +1138,7 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
 
   box.addEventListener('click', ev => {
     const q = ev.target.closest('.q'); if (!q || ev.target.tagName !== 'BUTTON') return;
+    q.classList.remove('manque');
     const s = etat[q.dataset.ev], b = ev.target;
     if (b.classList.contains('yes')) s.statut = 'oui';
     else if (b.classList.contains('no')) s.statut = 'non';
@@ -1145,7 +1162,12 @@ a[x-apple-data-detectors],a[href^="maps:"],a[href^="geo:"],a[href^="x-apple-data
     err.hidden = true;
     const nom = document.getElementById('nom').value.trim();
     if (!nom) return montrerErreur('Merci d’indiquer votre prénom et votre nom.');
-    if (!EVENTS.some(e => etat[e.id].statut)) return montrerErreur('Merci de répondre pour au moins un événement.');
+    const sansReponse = EVENTS.filter(e => !etat[e.id].statut);
+    document.querySelectorAll('#events .q').forEach(q => q.classList.toggle('manque', sansReponse.some(e => e.id === q.dataset.ev)));
+    if (sansReponse.length) {
+      const q = document.querySelector('#events .q.manque'); if (q) q.scrollIntoView({ block: 'center' });
+      return montrerErreur('Merci de répondre « Avec grand plaisir ! » ou « Je ne pourrai pas être là » pour : ' + sansReponse.map(e => e.titre).join(', ') + '.');
+    }
     const manque = EVENTS.find(e => etat[e.id].statut === 'oui' && etat[e.id].noms.slice(0, etat[e.id].nb - 1).filter(n => n && n.trim()).length < etat[e.id].nb - 1);
     if (manque) return montrerErreur('Merci d’indiquer le prénom et le nom de chaque personne (' + manque.titre + ').');
     EVENTS.forEach(e => {
