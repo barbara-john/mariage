@@ -846,7 +846,7 @@ video.bg{pointer-events:none}
   </div>
 </footer>
 
-<audio id="bgm" src="../media/musique.mp3" loop preload="auto" playsinline></audio>
+<audio id="bgm" src="../media/musique-v2.mp3" preload="auto" playsinline></audio>
 <button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 
 <script>
@@ -877,7 +877,7 @@ video.bg{pointer-events:none}
 
   // Musique : démarre au clic sur « Voir l'invitation »
   const bgm = document.getElementById('bgm'), mz = document.getElementById('mz');
-  bgm.volume = .25;
+  bgm.volume = .25; bgm.loop = false; bgm.addEventListener('ended', () => etatMz());
   const etatMz = () => { const on = !bgm.paused; mz.classList.toggle('off', !on); mz.setAttribute('aria-label', on ? 'Mettre la musique en pause' : 'Écouter la musique'); };
   const jouer = () => { const p = bgm.play(); if (p) p.then(etatMz).catch(etatMz); mz.hidden = false; };
   document.getElementById('enter').addEventListener('click', () => { jouer(); document.getElementById('intro').scrollIntoView(); });
