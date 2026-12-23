@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Young+Serif&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f9f7ef;--ink:#1a1a1a;--mute:#6f6a60;--line:#d9d4c7;--terra:#b5492a;--sand:#efe9da}
 *{box-sizing:border-box}
@@ -163,6 +163,33 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   .hero h1 em{display:block;font-size:.55em;margin:.1em 0}
   .hero .foot .mono:last-child{display:none}
 }
+/* Accueil façon maquette */
+.top .word{display:none}
+.top{grid-template-columns:1fr 1fr}
+.menu-btn{font:400 15px 'IBM Plex Mono',monospace;letter-spacing:.1em}
+.menu-btn span{display:inline!important}
+.menu-btn i{width:34px;margin-right:6px}
+.cta{font:400 14px 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:12px 24px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.9)}
+.top.solid .cta{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero h1{font:400 clamp(40px,7.4vw,132px)/1 'Young Serif',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;margin-top:6px}
+.hero h1 .et{font:inherit}
+.hero .in>.mono:first-child{font-size:clamp(13px,1.2vw,18px);letter-spacing:.14em}
+.hero .sub{font-size:clamp(14px,1.35vw,20px);letter-spacing:.1em;margin-top:20px}
+.enter{font:400 clamp(13px,1.1vw,16px) 'IBM Plex Mono',monospace;letter-spacing:.1em;padding:16px 36px;border:1.5px solid rgba(255,255,255,.9);margin-top:32px}
+.hero .foot{bottom:clamp(22px,4vh,44px);padding-right:calc(clamp(20px,3vw,48px) + 56px)}
+.hero .foot .mono{font-size:clamp(12px,1.05vw,15px);letter-spacing:.08em}
+.hero .bsd{top:96px;font-size:16px}
+.mz{right:clamp(20px,3vw,48px);bottom:clamp(14px,calc(4vh - 9px),35px);width:42px;height:42px;padding:0;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px solid currentColor;color:#fff;mix-blend-mode:difference}
+.mz svg{width:20px;height:20px}
+.mz .i-play{display:none}.mz.off .i-play{display:block}.mz.off .i-pause{display:none}
+@media (max-width:640px){
+  .top{grid-template-columns:1fr 1fr}
+  .menu-btn{font-size:13px}.menu-btn i{width:24px}
+  .cta{font-size:12px;padding:9px 14px}
+  .hero h1{font-size:clamp(40px,12.5vw,56px);line-height:1}
+  .hero h1 .et{display:block;margin:.06em 0}
+  .hero .foot{padding-right:76px}
+}
 </style>
 </head>
 <body>
@@ -186,17 +213,17 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 </nav>
 
 <section class="hero" id="accueil">
-  <video class="bg" src="../media/hero.mp4" poster="../media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video class="bg" src="../media/hero-v2.mp4" poster="../media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="bsd">בס״ד</div>
   <div class="in">
     <div class="mono">On se marie</div>
-    <h1>Barbara<em>&amp;</em>John</h1>
+    <h1>Barbara <span class="et">&amp;</span> John</h1>
     <div class="mono sub">23 &amp; 24 juin 2027 — Côte d’Azur</div>
-    <button class="enter" id="enter" type="button">Voir l’invitation ♪</button>
+    <button class="enter" id="enter" type="button">Voir l’invitation</button>
   </div>
   <div class="foot">
     <div class="mono" id="cd">J-000</div>
-    <div class="mono">Mandelieu · Juan-les-Pins · Paris</div>
+    <div class="mono">Mandelieu · Juan-les-Pins</div>
   </div>
 </section>
 
@@ -329,7 +356,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 </footer>
 
 <audio id="bgm" src="../media/musique.mp3" loop preload="auto" playsinline></audio>
-<button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause">♫ Pause</button>
+<button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 
 <script>
 (function () {
@@ -357,7 +384,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   // Musique : démarre au clic sur « Voir l'invitation »
   const bgm = document.getElementById('bgm'), mz = document.getElementById('mz');
   bgm.volume = .25;
-  const etatMz = () => { const on = !bgm.paused; mz.textContent = on ? '♫ Pause' : '♫ Musique'; mz.setAttribute('aria-label', on ? 'Mettre la musique en pause' : 'Écouter la musique'); };
+  const etatMz = () => { const on = !bgm.paused; mz.classList.toggle('off', !on); mz.setAttribute('aria-label', on ? 'Mettre la musique en pause' : 'Écouter la musique'); };
   const jouer = () => { const p = bgm.play(); if (p) p.then(etatMz).catch(etatMz); mz.hidden = false; };
   document.getElementById('enter').addEventListener('click', () => { jouer(); document.getElementById('intro').scrollIntoView(); });
   mz.onclick = () => { bgm.paused ? jouer() : (bgm.pause(), etatMz()); };
