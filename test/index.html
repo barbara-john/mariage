@@ -510,7 +510,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   // Compte à rebours
   const cd = document.getElementById('cd'), cible = new Date('2027-06-23T12:30:00+02:00');
   const tic = () => { let s = Math.max(0, (cible - new Date()) / 1000); const j = Math.floor(s / 86400); s -= j * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
-    cd.textContent = 'J-' + j + ' · ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'min'; };
+    cd.textContent = 'J-' + j + ' · ' + String(h).padStart(2, '0') + 'h · ' + String(m).padStart(2, '0') + 'min'; };
   tic(); setInterval(tic, 30000);
 
   // Apparition au défilement
