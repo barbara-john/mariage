@@ -727,6 +727,10 @@ footer .big{font-size:clamp(26px,4.6vw,92px)!important}
 }
 .rs2 .ci .l{font-size:clamp(10.5px,.85vw,13px)!important;letter-spacing:.1em!important}
 @media (max-width:820px){.rs2 .ci .l,body.rep-done .rs2.is-done .ci .l{font-size:10px!important;letter-spacing:.1em!important}}
+/* Pied de page sans "Haut de page", textes descendus */
+footer .row{grid-template-columns:1fr 1fr!important}
+footer .row .mid{text-align:right!important}
+@media (max-width:820px){body.rep-done footer{padding:30px 0 calc(22px + env(safe-area-inset-bottom,0px))!important}}
 </style>
 </head>
 <body>
@@ -912,7 +916,7 @@ footer .big{font-size:clamp(26px,4.6vw,92px)!important}
 <footer data-bg="#c5b59e" data-logo="clair">
   <div class="wrap">
     <div class="big">Barbara &amp; John</div>
-    <div class="row mono"><span>23 &amp; 24 juin 2027</span><span class="mid">Côte d’Azur</span><a href="#accueil" style="text-decoration:none">Haut de page ↑</a></div>
+    <div class="row mono"><span>23 &amp; 24 juin 2027</span><span class="mid">Côte d’Azur</span></div>
   </div>
 </footer>
 
