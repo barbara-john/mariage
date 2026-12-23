@@ -832,6 +832,7 @@ section.evs .btns a{padding-top:clamp(7px,1vh,11px)!important;padding-bottom:cla
 
 <section class="hero" id="accueil">
   <video class="bg" id="hv" src="../media/hero-v5.mp4" poster="../media/hero-v5.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video>
+  <img class="bg" id="hvImg" alt="" aria-hidden="true" hidden>
   <div class="bsd">בס״ד</div>
   <div class="in">
     <h1>Barbara <span class="et">&amp;</span> John</h1>
@@ -1129,7 +1130,11 @@ addEventListener('hashchange', () => { try { history.replaceState(null, '', loca
 (function () {
   const v = document.getElementById('hv'); if (!v) return;
   v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
-  const go = () => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } };
+  const img = document.getElementById('hvImg'); let secours = false;
+  // Si l'iPhone bloque la vidéo (mode Économie d'énergie), on affiche une version animée en image
+  const basculer = () => { if (secours || !v.paused) return; secours = true; img.src = '../media/hero-v5-anim.webp'; img.hidden = false; v.style.display = 'none'; };
+  const go = () => { if (secours) return; if (v.paused) { const p = v.play(); if (p) p.catch(basculer); } };
+  setTimeout(() => { if (v.paused) basculer(); }, 1800);
   go(); v.addEventListener('loadeddata', go); v.addEventListener('canplay', go);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   ['touchstart', 'pointerdown', 'scroll', 'click'].forEach(e => addEventListener(e, go, { passive: true }));
