@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
+<title>Barbara &amp; John · Juin 2027 (essai)</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9f7ef;--ink:#1a1a1a;--mute:#6f6a60;--line:#d9d4c7;--terra:#b5492a;--sand:#efe9da}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 'Inter Tight',system-ui,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.mono{font:400 11px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.caps{text-transform:uppercase;letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.rule{border-top:1px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline}
+.rule h2{margin:0;font:500 14px 'Inter Tight',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+
+/* En-tête */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(20px,3vw,48px);color:#fff;transition:background .35s,color .35s,border-color .35s;border-bottom:1px solid transparent}
+.top.solid{background:var(--bg);color:var(--ink);border-bottom-color:var(--line)}
+.menu-btn{justify-self:start;background:none;border:0;color:inherit;display:flex;align-items:center;gap:10px;cursor:pointer;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 0}
+.menu-btn i{display:block;width:22px;height:1px;background:currentColor;box-shadow:0 5px 0 currentColor;margin-bottom:5px}
+.word{font:500 21px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:inherit;white-space:nowrap}
+.cta{justify-self:end;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 16px;border:1px solid currentColor;background:#fff;color:var(--ink);border-color:#fff}
+.top.solid .cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:640px){.word{font-size:16px;letter-spacing:.14em}.cta{padding:8px 11px;font-size:11px}.menu-btn span{display:none}}
+
+/* Menu plein écran */
+.nav{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:22px clamp(20px,3vw,48px);transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.nav.open{transform:none}
+.nav .close{align-self:flex-start;background:none;border:0;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:10px 0}
+.nav ul{list-style:none;margin:auto 0;padding:0}
+.nav li{border-top:1px solid var(--line)}
+.nav li:last-child{border-bottom:1px solid var(--line)}
+.nav a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;text-decoration:none;font:400 clamp(34px,6vw,64px)/1.05 'Cormorant Garamond',serif}
+.nav a .mono{font-size:11px}
+
+/* Accueil plein écran */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#3c2a20}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.42),rgba(20,14,10,.12) 45%,rgba(20,14,10,.5))}
+.hero .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
+.hero h1{margin:0;font:400 clamp(46px,9.5vw,150px)/.95 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase}
+.hero h1 em{font-style:italic;text-transform:none;letter-spacing:0;font-size:.6em;vertical-align:.18em;margin:0 .12em}
+.hero .sub{margin-top:22px}
+.hero .bsd{position:absolute;top:78px;right:clamp(20px,3vw,48px);z-index:1;font-size:14px;opacity:.85}
+.hero .foot{position:absolute;z-index:1;left:0;right:0;bottom:22px;display:flex;justify-content:space-between;align-items:end;padding:0 clamp(20px,3vw,48px)}
+.enter{background:none;border:1px solid rgba(255,255,255,.85);color:#fff;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;cursor:pointer;margin-top:34px}
+.enter:hover{background:#fff;color:var(--ink)}
+
+/* Manifeste */
+.manif{padding:clamp(70px,11vw,150px) 0 clamp(50px,8vw,110px)}
+.manif p{margin:0;max-width:1080px;font:500 clamp(24px,3.6vw,50px)/1.12 'Inter Tight',sans-serif;letter-spacing:-.005em;text-transform:uppercase}
+.manif .mono{display:block;margin-bottom:26px;color:var(--mute)}
+
+/* Programme */
+.prog{padding-bottom:clamp(60px,9vw,120px)}
+.ev{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:clamp(36px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .txt{grid-column:1/7;align-self:center}
+.ev .pic{grid-column:8/13}
+.ev.rev .txt{grid-column:7/13;order:2}
+.ev.rev .pic{grid-column:1/6;order:1}
+.ev.solo .txt{grid-column:1/8}
+.ev.solo .side{grid-column:9/13;align-self:end}
+.ev .mono{color:var(--mute)}
+.ev h3{margin:14px 0 18px;font:400 clamp(40px,5.4vw,78px)/1 'Cormorant Garamond',serif}
+.ev h3 em{font-style:italic}
+.ev .det{margin:0 0 6px;font-size:17px}
+.ev .adr{margin:0;color:var(--mute);font-size:15px}
+.ev .links{display:flex;gap:22px;margin-top:22px}
+.ev .links a{font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ev.rev .pic img{aspect-ratio:4/5}
+.banner{margin-top:clamp(40px,6vw,80px)}
+.banner img{width:100%;aspect-ratio:27/16;object-fit:cover}
+.banner .mono{margin-top:10px;color:var(--mute)}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 22px;font:400 11px/1.9 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.heb{font-family:'Cormorant Garamond',serif;font-size:.8em;color:var(--mute);margin:0 .2em}
+.memo{margin-top:18px;font:italic 400 19px/1.45 'Cormorant Garamond',serif;color:var(--mute)}
+@media (max-width:820px){
+  .ev,.ev.rev,.ev.solo{display:block}
+  .ev .pic{margin-top:28px}
+  .ev.rev .pic{margin:28px 0 0}
+  .ev.solo .side{margin-top:24px}
+}
+
+/* Infos pratiques */
+.infos{background:var(--sand);padding:clamp(56px,8vw,110px) 0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:36px}
+.cols h4{margin:0 0 12px;font:400 clamp(28px,3vw,38px)/1.05 'Cormorant Garamond',serif}
+.cols p{margin:0 0 10px;font-size:15.5px}
+.cols b{font-weight:500}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+
+/* Réponse */
+.rsvp{padding:clamp(60px,9vw,120px) 0;scroll-margin-top:64px}
+.rsvp .head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:30px}
+.rsvp .head h2{grid-column:1/6;margin:0;font:400 clamp(52px,7vw,104px)/.95 'Cormorant Garamond',serif}
+.rsvp form,.rsvp .done{grid-column:7/13}
+@media (max-width:820px){.rsvp .head{display:block}.rsvp form,.rsvp .done{margin-top:30px}}
+.fld{display:block;margin:0 0 6px}
+.inp{width:100%;font:400 17px 'Inter Tight',sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 0;border-radius:0;outline:none}
+textarea.inp{min-height:64px;resize:vertical}
+.q{padding:22px 0;border-bottom:1px solid var(--line)}
+.q:first-of-type{padding-top:26px}
+.qh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.qh h4{margin:0;font:400 28px/1.1 'Cormorant Garamond',serif}
+.qh .mono{color:var(--mute)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ch button{font:500 12px 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 10px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.q.manque .ch button{border-color:var(--terra)}
+.q.manque .qh h4{color:var(--terra)}
+.cnt{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.cnt[hidden],.noms[hidden]{display:none}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:36px;height:36px;border:1px solid var(--ink);background:transparent;font-size:18px;cursor:pointer;color:var(--ink)}
+.step output{width:34px;text-align:center;font:400 15px 'IBM Plex Mono',monospace}
+.noms label{display:block;margin:14px 0 2px}
+.err{margin:18px 0 0;color:var(--terra);font-size:15px}
+.err[hidden]{display:none}
+.send{width:100%;margin-top:26px;padding:17px;border:0;background:var(--ink);color:#fff;font:500 13px 'Inter Tight',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.send:hover{background:var(--terra)}
+.done[hidden],form[hidden]{display:none}
+.done h3{margin:0;font:400 clamp(44px,5vw,70px)/1 'Cormorant Garamond',serif}
+.done h3 em{font-style:italic}
+.done p{color:var(--mute);margin:14px 0 0}
+.cal{margin-top:34px}
+.ci{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ci[hidden]{display:none}
+.ci .n{font:400 24px 'Cormorant Garamond',serif}
+.ci .l{display:flex;gap:16px;white-space:nowrap}
+.ci .l a{font:500 11px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+.again{margin-top:30px;background:none;border:1px solid var(--ink);padding:12px 18px;font:500 12px 'Inter Tight',sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+
+/* Pied de page */
+footer{background:var(--ink);color:var(--bg);padding:clamp(60px,8vw,100px) 0 calc(36px + env(safe-area-inset-bottom,0px))}
+footer .big{font:400 clamp(44px,8vw,120px)/.95 'Cormorant Garamond',serif;letter-spacing:.05em;text-transform:uppercase}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:14px;border-top:1px solid rgba(249,247,239,.25);color:rgba(249,247,239,.7)}
+
+/* Musique */
+.mz{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;height:36px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.mz[hidden]{display:none}
+
+/* Apparition au défilement */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:640px){
+  .top{padding:0 16px;grid-template-columns:auto 1fr auto;gap:10px}
+  .word{font-size:13px;letter-spacing:.12em;justify-self:center}
+  .hero h1{font-size:clamp(46px,15vw,64px);line-height:.9}
+  .hero h1 em{display:block;font-size:.55em;margin:.1em 0}
+  .hero .foot .mono:last-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <button class="menu-btn" id="openNav" type="button" aria-label="Ouvrir le menu"><i></i><span>Menu</span></button>
+  <a class="word" href="#accueil">Barbara &amp; John</a>
+  <a class="cta" href="#reponse">Répondre</a>
+</header>
+
+<nav class="nav" id="nav" aria-label="Menu">
+  <button class="close" id="closeNav" type="button">Fermer ✕</button>
+  <ul>
+    <li><a href="#accueil">Accueil <span class="mono">00</span></a></li>
+    <li><a href="#ev-mairie">La mairie <span class="mono">8 juin</span></a></li>
+    <li><a href="#ev-henne">Le henné <span class="mono">23 juin</span></a></li>
+    <li><a href="#ev-houppa">Houppa &amp; soirée <span class="mono">24 juin</span></a></li>
+    <li><a href="#infos">Infos pratiques <span class="mono">→</span></a></li>
+    <li><a href="#reponse">Répondre <span class="mono">RSVP</span></a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="accueil">
+  <video class="bg" src="../media/hero.mp4" poster="../media/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="bsd">בס״ד</div>
+  <div class="in">
+    <div class="mono">On se marie</div>
+    <h1>Barbara<em>&amp;</em>John</h1>
+    <div class="mono sub">23 &amp; 24 juin 2027 — Côte d’Azur</div>
+    <button class="enter" id="enter" type="button">Voir l’invitation ♪</button>
+  </div>
+  <div class="foot">
+    <div class="mono" id="cd">J-000</div>
+    <div class="mono">Mandelieu · Juan-les-Pins · Paris</div>
+  </div>
+</section>
+
+<section class="manif" id="intro">
+  <div class="wrap">
+    <span class="mono rv">/ L’invitation</span>
+    <p class="rv">Nous avons la joie de vous inviter à célébrer notre mariage, sous le soleil de la Côte d’Azur, et comptons sur votre présence.</p>
+    <figure class="banner rv" style="margin-left:0;margin-right:0"><img src="../media/demande.webp" alt="La demande en mariage au coucher du soleil" loading="lazy"><figcaption class="mono">/ Là où tout a commencé</figcaption></figure>
+  </div>
+</section>
+
+<section class="prog">
+  <div class="wrap">
+    <div class="rule"><h2>Le programme</h2><span class="mono">3 moments</span></div>
+
+    <article class="ev rv" id="ev-mairie">
+      <div class="txt">
+        <div class="mono">/ 01 — Cérémonie civile, Paris</div>
+        <h3>La <em>mairie</em></h3>
+        <p class="memo" style="margin:0 0 14px">Barbara &amp; John se diront oui.</p>
+        <p class="det">Mardi 8 juin 2027 · 14h30 précises</p>
+        <p class="adr">Mairie du 16<sup>e</sup> — 71&#8288; avenue Henri-Martin, 75&#8288;016 Paris</p>
+        <div class="links">
+          <a href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="pic"><img src="../media/bague.webp" alt="La bague de fiançailles" loading="lazy"></div>
+    </article>
+
+    <article class="ev rev rv" id="ev-henne">
+      <div class="txt">
+        <div class="mono">/ 02 — Juan-les-Pins</div>
+        <h3>Le <em>henné</em></h3>
+        <p class="det">Mercredi 23 juin 2027 · de 12h30 à 18h</p>
+        <p class="adr">Villa Djunah — 1&#8288; boulevard Charles Guillaumont, 06&#8288;160 Juan-les-Pins</p>
+        <div class="links">
+          <a href="https://waze.com/ul?q=Villa%20Djunah%201%20Boulevard%20Charles%20Guillaumont%2006160%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Djunah%201%20Boulevard%20Charles%20Guillaumont%2006160%20Juan-les-Pins" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="pic"><img src="../media/calin.webp" alt="Barbara et John enlacés" loading="lazy"></div>
+    </article>
+
+    <article class="ev rv" id="ev-houppa">
+      <div class="txt">
+        <div class="mono">/ 03 — Mandelieu-la-Napoule</div>
+        <h3>Houppa <em>&amp; soirée</em></h3>
+        <div class="fam">
+          <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
+          <div>Mme Jeanette Levy<br>Viviane et Khammous Mimoun</div>
+        </div>
+        <p class="det">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants, Barbara<span class="heb">טניה</span>&amp; John<span class="heb">שמעון</span>.</p>
+        <p class="det">Jeudi 24 juin 2027 · 17h00 · 19 Sivan 5787 <span class="heb">י״ט בסיוון תשפ״ז</span></p>
+        <p class="adr">Sur la plage Playa Chica — 10&#8288;0 avenue du Général de Gaulle, 06&#8288;210 Mandelieu-la-Napoule</p>
+        <p class="memo">Une tendre pensée pour nos grands-parents disparus, qui seront toujours présents dans nos cœurs. La cérémonie sera suivie du dîner et de la soirée.</p>
+        <div class="links">
+          <a href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>
+      </div>
+      <div class="pic"><img src="../media/toast.webp" alt="Barbara et John trinquent au coucher du soleil" loading="lazy"></div>
+    </article>
+  </div>
+</section>
+
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="rule"><h2>Infos pratiques</h2><span class="mono">/ À savoir</span></div>
+    <div class="cols">
+      <div class="rv">
+        <div class="mono">01</div><h4>Où dormir</h4>
+        <p><b>Mandelieu-la-Napoule</b>, près de Playa Chica, où auront lieu la houppa et la soirée.</p>
+        <p><b>Cannes</b>, une autre option pour votre séjour.</p>
+        <p><b>Juan-les-Pins</b>, près de la Villa Djunah, où aura lieu le henné.</p>
+      </div>
+      <div class="rv">
+        <div class="mono">02</div><h4>Comment venir</h4>
+        <p><b>En avion</b> · Aéroport Nice Côte d’Azur</p>
+        <p><b>En train</b> · Gares d’Antibes ou de Cannes</p>
+      </div>
+      <div class="rv">
+        <div class="mono">03</div><h4>Sur place</h4>
+        <p><b>Le henné</b> : on vous retrouve dans le jardin oriental de la Villa Djunah. Pas de dress code particulier.</p>
+        <p><b>La houppa &amp; soirée</b> : on se retrouve sur la plage, les pieds dans le sable le temps de la houppa. Prévoyez des sandales ou des chaussures à talons larges, et une petite veste pour la soirée.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" id="reponse">
+  <div class="wrap">
+    <div class="rule"><h2>Votre réponse</h2><span class="mono">/ Merci de répondre pour chaque moment</span></div>
+    <div class="head">
+      <h2>Dites-nous <em class="serif" style="font-style:italic">oui</em>&nbsp;!</h2>
+      <form id="form" novalidate>
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <label class="mono fld" for="nom">Prénom et nom</label>
+        <input class="inp" type="text" id="nom" autocomplete="name" maxlength="120">
+        <div id="events"></div>
+        <div class="q">
+          <label class="mono fld" for="message">Un petit mot pour les mariés (facultatif)</label>
+          <textarea class="inp" id="message" maxlength="1000"></textarea>
+        </div>
+        <p class="err" id="err" hidden></p>
+        <button class="send" type="submit">Envoyer ma réponse</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <h3 id="doneT">Merci&nbsp;!</h3>
+        <p id="doneMsg">Votre réponse est bien enregistrée. Nous avons hâte de partager ces moments avec vous.</p>
+        <p class="err" id="doneWarn" hidden>Votre réponse n’a pas pu être envoyée. Vérifiez votre connexion puis cliquez sur « Envoyer une autre réponse ».</p>
+        <div class="cal" id="cal">
+          <div class="mono" style="color:var(--mute)">Ajouter à mon calendrier</div>
+          <div class="ci" data-ev="mairie"><div><div class="n">La mairie</div><div class="mono">Mardi 8 juin · 14h30</div></div><div class="l"><a href="../mairie.ics">iPhone</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mairie%20-%20Barbara%20%26%20John&amp;dates=20270608T143000/20270608T153000&amp;ctz=Europe/Paris&amp;location=Mairie%20du%2016e%2C%2071%20avenue%20Henri-Martin%2C%2075016%20Paris" target="_blank" rel="noopener">Google</a></div></div>
+          <div class="ci" data-ev="henne"><div><div class="n">Le henné</div><div class="mono">Mercredi 23 juin · 12h30</div></div><div class="l"><a href="../henne.ics">iPhone</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Henn%C3%A9%20de%20Barbara%20%26%20John&amp;dates=20270623T123000/20270623T180000&amp;ctz=Europe/Paris&amp;location=Villa%20Djunah%2C%201%20Boulevard%20Charles%20Guillaumont%2C%2006160%20Juan-les-Pins" target="_blank" rel="noopener">Google</a></div></div>
+          <div class="ci" data-ev="mariage"><div><div class="n">Houppa &amp; soirée</div><div class="mono">Jeudi 24 juin · 17h00</div></div><div class="l"><a href="../mariage.ics">iPhone</a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage%20de%20Barbara%20%26%20John&amp;dates=20270624T170000/20270625T020000&amp;ctz=Europe/Paris&amp;location=Playa%20Chica%2C%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2006210%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google</a></div></div>
+        </div>
+        <button class="again" id="again" type="button">Envoyer une autre réponse</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mono" style="opacity:.7;margin-bottom:18px">/ On a hâte de vous voir</div>
+    <div class="big">Barbara &amp; John</div>
+    <div class="row mono"><span>23 &amp; 24 juin 2027</span><span>Côte d’Azur</span><a href="#accueil" style="text-decoration:none">Haut de page ↑</a></div>
+  </div>
+</footer>
+
+<audio id="bgm" src="../media/musique.mp3" loop preload="auto" playsinline></audio>
+<button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause">♫ Pause</button>
+
+<script>
+(function () {
+  // En-tête : transparent sur la photo, clair ensuite
+  const top = document.getElementById('top'), hero = document.getElementById('accueil');
+  const maj = () => top.classList.toggle('solid', window.scrollY > hero.offsetHeight - 70);
+  maj(); addEventListener('scroll', maj, { passive: true });
+
+  // Menu
+  const nav = document.getElementById('nav');
+  document.getElementById('openNav').onclick = () => nav.classList.add('open');
+  document.getElementById('closeNav').onclick = () => nav.classList.remove('open');
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Compte à rebours
+  const cd = document.getElementById('cd'), cible = new Date('2027-06-23T12:30:00+02:00');
+  const tic = () => { let s = Math.max(0, (cible - new Date()) / 1000); const j = Math.floor(s / 86400); s -= j * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
+    cd.textContent = 'J-' + j + ' · ' + String(h).padStart(2, '0') + 'h ' + String(m).padStart(2, '0') + 'min'; };
+  tic(); setInterval(tic, 30000);
+
+  // Apparition au défilement
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: .15 }) : null;
+  document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('vu'));
+
+  // Musique : démarre au clic sur « Voir l'invitation »
+  const bgm = document.getElementById('bgm'), mz = document.getElementById('mz');
+  bgm.volume = .25;
+  const etatMz = () => { const on = !bgm.paused; mz.textContent = on ? '♫ Pause' : '♫ Musique'; mz.setAttribute('aria-label', on ? 'Mettre la musique en pause' : 'Écouter la musique'); };
+  const jouer = () => { const p = bgm.play(); if (p) p.then(etatMz).catch(etatMz); mz.hidden = false; };
+  document.getElementById('enter').addEventListener('click', () => { jouer(); document.getElementById('intro').scrollIntoView(); });
+  mz.onclick = () => { bgm.paused ? jouer() : (bgm.pause(), etatMz()); };
+  bgm.addEventListener('play', etatMz); bgm.addEventListener('pause', etatMz);
+
+  // Formulaire
+  const EVENTS = [
+    { id: 'mairie', titre: 'La mairie', sous: '8 juin · Paris' },
+    { id: 'henne', titre: 'Le henné', sous: '23 juin · Juan-les-Pins' },
+    { id: 'mariage', titre: 'Houppa & soirée', sous: '24 juin · Mandelieu' }
+  ];
+  let etat = {};
+  const raz = () => { etat = {}; EVENTS.forEach(e => { etat[e.id] = { statut: '', nb: 1, noms: [] }; }); };
+  raz();
+  const box = document.getElementById('events');
+  box.innerHTML = EVENTS.map(e => `
+    <div class="q" data-ev="${e.id}">
+      <div class="qh"><h4>${e.titre}</h4><span class="mono">${e.sous}</span></div>
+      <div class="ch">
+        <button type="button" class="yes" aria-pressed="false">Avec grand plaisir</button>
+        <button type="button" class="no" aria-pressed="false">Je ne pourrai pas</button>
+      </div>
+      <div class="cnt" hidden><span class="mono">Nous serons</span>
+        <div class="step"><button type="button" class="moins" aria-label="Une personne de moins">−</button><output>1</output><button type="button" class="plus" aria-label="Une personne de plus">+</button></div>
+      </div>
+      <div class="noms" hidden></div>
+    </div>`).join('');
+  const rendre = () => box.querySelectorAll('.q').forEach(q => {
+    const s = etat[q.dataset.ev];
+    q.querySelector('.yes').setAttribute('aria-pressed', s.statut === 'oui');
+    q.querySelector('.no').setAttribute('aria-pressed', s.statut === 'non');
+    q.querySelector('.cnt').hidden = s.statut !== 'oui';
+    q.querySelector('output').textContent = s.nb;
+    const noms = q.querySelector('.noms');
+    noms.hidden = s.statut !== 'oui' || s.nb < 2;
+    if (noms.querySelectorAll('input').length !== s.nb - 1) {
+      noms.innerHTML = Array.from({ length: s.nb - 1 }, (_, i) =>
+        `<label class="mono" for="${q.dataset.ev}-p${i}">Personne ${i + 2} · prénom et nom</label><input class="inp" type="text" id="${q.dataset.ev}-p${i}" data-i="${i}" maxlength="120" autocomplete="off" value="${(s.noms[i] || '').replace(/"/g, '&quot;')}">`).join('');
+    }
+  });
+  box.addEventListener('input', ev => { const q = ev.target.closest('.q'); if (q && ev.target.dataset.i !== undefined) etat[q.dataset.ev].noms[+ev.target.dataset.i] = ev.target.value; });
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('button'), q = ev.target.closest('.q'); if (!b || !q) return;
+    const s = etat[q.dataset.ev]; q.classList.remove('manque');
+    if (b.classList.contains('yes')) s.statut = 'oui';
+    else if (b.classList.contains('no')) s.statut = 'non';
+    else if (b.classList.contains('plus')) s.nb = Math.min(10, s.nb + 1);
+    else if (b.classList.contains('moins')) s.nb = Math.max(1, s.nb - 1);
+    rendre();
+  });
+
+  const form = document.getElementById('form'), err = document.getElementById('err');
+  const erreur = m => { err.textContent = m; err.hidden = false; };
+  const FORMSUBMIT = 'https://formsubmit.co/ajax/a43c897a143131aa57de8221a302e1a8';
+  form.addEventListener('submit', ev => {
+    ev.preventDefault(); err.hidden = true;
+    const nom = document.getElementById('nom').value.trim();
+    if (!nom) return erreur('Merci d’indiquer votre prénom et votre nom.');
+    const sans = EVENTS.filter(e => !etat[e.id].statut);
+    box.querySelectorAll('.q').forEach(q => q.classList.toggle('manque', sans.some(e => e.id === q.dataset.ev)));
+    if (sans.length) return erreur('Merci de répondre pour : ' + sans.map(e => e.titre).join(', ') + '.');
+    const manque = EVENTS.find(e => etat[e.id].statut === 'oui' && etat[e.id].noms.slice(0, etat[e.id].nb - 1).filter(n => n && n.trim()).length < etat[e.id].nb - 1);
+    if (manque) return erreur('Merci d’indiquer le prénom et le nom de chaque personne (' + manque.titre + ').');
+    const v = id => { const s = etat[id]; return { st: s.statut === 'oui' ? 'Présent' : 'Absent', nb: s.statut === 'oui' ? s.nb : 0, noms: s.statut === 'oui' ? s.noms.slice(0, s.nb - 1).map(n => n.trim()).join(', ') : '' }; };
+    const m = v('mairie'), h = v('henne'), r = v('mariage');
+    const donnees = {
+      _subject: 'Réponse mariage : ' + nom, _template: 'table', _captcha: 'false', _honey: form._honey.value || '',
+      'Nom': nom,
+      'Mairie': m.st, 'Mairie-Nombre': m.nb, 'Mairie-Accompagnants': m.noms || '—',
+      'Henné': h.st, 'Henné-Nombre': h.nb, 'Henné-Accompagnants': h.noms || '—',
+      'Houppa-Soirée': r.st, 'Houppa-Nombre': r.nb, 'Houppa-Accompagnants': r.noms || '—',
+      'Petit-Mot': document.getElementById('message').value.trim() || '—'
+    };
+    const envoyer = () => fetch(FORMSUBMIT, { method: 'POST', body: new URLSearchParams(donnees).toString(), headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, keepalive: true })
+      .then(x => x.ok ? x.json() : Promise.reject()).then(d => { if (String(d.success) !== 'true') throw new Error(); });
+    envoyer().catch(() => new Promise(ok => setTimeout(ok, 3000)).then(envoyer))
+      .catch(() => { document.getElementById('doneWarn').hidden = false; document.getElementById('doneMsg').hidden = true; document.getElementById('cal').hidden = true; });
+    document.getElementById('doneT').innerHTML = 'Merci <em>' + nom.split(/\s+/)[0].replace(/[<>&]/g, '') + '</em>&nbsp;!';
+    let n = 0; document.querySelectorAll('.ci').forEach(c => { const oui = etat[c.dataset.ev].statut === 'oui'; c.hidden = !oui; if (oui) n++; });
+    document.getElementById('cal').hidden = n === 0;
+    form.hidden = true; document.getElementById('done').hidden = false;
+    document.getElementById('reponse').scrollIntoView();
+  });
+  document.getElementById('again').onclick = () => {
+    form.reset(); raz(); rendre(); box.querySelectorAll('.q').forEach(q => q.classList.remove('manque'));
+    document.getElementById('done').hidden = true; document.getElementById('doneWarn').hidden = true; document.getElementById('doneMsg').hidden = false; form.hidden = false;
+  };
+})();
+</script>
+</body>
+</html>
