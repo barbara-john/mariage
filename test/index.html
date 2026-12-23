@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Young+Serif&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Young+Serif&family=Jost:wght@300;400&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f9f7ef;--ink:#1a1a1a;--mute:#6f6a60;--line:#d9d4c7;--terra:#b5492a;--sand:#efe9da}
 *{box-sizing:border-box}
@@ -314,6 +314,26 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 .hp .btns a{padding:clamp(7px,1.1vh,13px) 18px;font-size:clamp(12px,1.1vw,16px)}
 @media (min-width:821px){.evs.hp{padding-top:calc(64px + clamp(6px,2.4vh,30px));padding-bottom:clamp(44px,7vh,76px)}}
 @media (max-width:820px){.hp .fam{font-size:13.5px!important}.hp .heb{gap:70px}}
+/* Infos pratiques sombre */
+.evs.ip{background:#1e1c1a;color:#f3ece2;align-items:center}
+.ip-in{width:100%;max-width:1500px;margin:0 auto}
+.ip-t{margin:0;text-align:center;font:500 clamp(34px,min(3.8vw,8vh),62px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.12em;text-transform:uppercase;padding-left:.12em}
+.ip-cols{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:clamp(28px,7vh,80px)}
+.ip-cols>div{padding:0 clamp(20px,3.4vw,56px)}
+.ip-cols>div:first-child{padding-left:0}.ip-cols>div:last-child{padding-right:0}
+.ip-cols>div+div{border-left:1px solid rgba(243,236,226,.75)}
+.ip-cols h3{margin:0 0 clamp(16px,3.4vh,36px);font:500 clamp(22px,min(2.2vw,4.4vh),36px)/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
+.ip-cols p{margin:0 0 clamp(14px,3vh,30px);font:300 clamp(15px,min(1.6vw,3.2vh),25px)/1.5 'Jost',sans-serif;letter-spacing:.01em}
+.evs.ip .btns a:hover{background:#f3ece2;color:#1e1c1a}
+@media (max-width:820px){
+  .ip-cols{grid-template-columns:1fr;gap:26px}
+  .ip-cols>div{padding:0!important}
+  .ip-cols>div+div{border-left:0;border-top:1px solid rgba(243,236,226,.5);padding-top:22px!important}
+  .ip-cols h3{margin-bottom:12px}
+  .ip-cols p{margin-bottom:10px;font-size:15.5px}
+  .evs.ip{align-items:flex-start}
+}
+.top.solid.dark .cta{color:#f3ece2;border-color:#f3ece2}
 </style>
 </head>
 <body>
@@ -423,28 +443,29 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   <a class="down" href="#infos" aria-label="Aller aux infos pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
 </section>
 
-<section class="infos" id="infos">
-  <div class="wrap">
-    <div class="rule"><h2>Infos pratiques</h2><span class="mono">/ À savoir</span></div>
-    <div class="cols">
+<section class="evs ip" id="infos" data-bg="#1e1c1a" data-fg="#f3ece2">
+  <div class="ip-in">
+    <h2 class="ip-t rv">Infos pratiques</h2>
+    <div class="ip-cols">
       <div class="rv">
-        <div class="mono">01</div><h4>Où dormir</h4>
-        <p><b>Mandelieu-la-Napoule</b>, près de Playa Chica, où auront lieu la houppa et la soirée.</p>
-        <p><b>Cannes</b>, une autre option pour votre séjour.</p>
-        <p><b>Juan-les-Pins</b>, près de la Villa Djunah, où aura lieu le henné.</p>
+        <h3>Où dormir</h3>
+        <p>Mandelieu-la-Napoule, près de Playa Chica, où auront lieu la houppa et la soirée.</p>
+        <p>Cannes, une autre option pour votre séjour.</p>
+        <p>Juan-les-Pins, près de la Villa Djunah, où aura lieu le henné.</p>
       </div>
       <div class="rv">
-        <div class="mono">02</div><h4>Comment venir</h4>
-        <p><b>En avion</b> · Aéroport Nice Côte d’Azur</p>
-        <p><b>En train</b> · Gares d’Antibes ou de Cannes</p>
+        <h3>Comment venir</h3>
+        <p>En avion · Aéroport Nice Côte d’Azur</p>
+        <p>En train · Gares d’Antibes ou de Cannes</p>
       </div>
       <div class="rv">
-        <div class="mono">03</div><h4>Sur place</h4>
-        <p><b>Le henné</b> : on vous retrouve dans le jardin oriental de la Villa Djunah. Pas de dress code particulier.</p>
-        <p><b>La houppa &amp; soirée</b> : on se retrouve sur la plage, les pieds dans le sable le temps de la houppa. Prévoyez des sandales ou des chaussures à talons larges, et une petite veste pour la soirée.</p>
+        <h3>Sur place</h3>
+        <p>Le henné : On vous retrouve dans le jardin oriental de la Villa Djunah. Pas de dress code particulier.</p>
+        <p>La houppa &amp; soirée : On se retrouve sur la plage, les pieds dans le sable le temps de la houppa. Prévoyez des sandales ou des chaussures à talons larges, et une petite veste pour la soirée.</p>
       </div>
     </div>
   </div>
+  <a class="down" href="#reponse" aria-label="Aller au formulaire de réponse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
 </section>
 
 <section class="rsvp" id="reponse">
@@ -497,8 +518,8 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   const top = document.getElementById('top'), hero = document.getElementById('accueil');
   const secs = [...document.querySelectorAll('[data-bg]')];
   const maj = () => { const solid = window.scrollY > hero.offsetHeight - 70; top.classList.toggle('solid', solid);
-    let bg = ''; if (solid) { const y = 32; for (const el of secs) { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { bg = el.dataset.bg; break; } } }
-    top.style.background = bg; };
+    let bg = '', fg = ''; if (solid) { const y = 32; for (const el of secs) { const r = el.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { bg = el.dataset.bg; fg = el.dataset.fg || ''; break; } } }
+    top.style.background = bg; top.style.color = fg; top.classList.toggle('dark', !!fg); };
   maj(); addEventListener('scroll', maj, { passive: true });
 
   // Menu
