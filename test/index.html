@@ -731,6 +731,18 @@ footer .big{font-size:clamp(26px,4.6vw,92px)!important}
 footer .row{grid-template-columns:1fr 1fr!important}
 footer .row .mid{text-align:right!important}
 @media (max-width:820px){body.rep-done footer{padding:30px 0 calc(22px + env(safe-area-inset-bottom,0px))!important}}
+/* Henné : Barbara & John en italique comme la mairie */
+#ev-henne .info .it1{margin-top:0!important}
+#ev-henne .info .it2{margin-top:.15em!important}
+@media (max-width:820px){#ev-henne .info .it{font-size:clamp(25px,7.7vw,35px)!important;white-space:nowrap}#ev-henne .info .it2{margin-top:.6svh!important}}
+.ip2 h3{font-weight:500!important;font-size:clamp(24px,min(2.7vw,5.4vh),46px)!important}
+@media (max-width:820px){.ip2 h3{font-size:26px!important}}
+.rs2 .ci{border-bottom:1px solid rgba(30,28,26,.28)!important}
+@media (max-width:820px){.dn-grid>.dn-r,.dn-r .cal{width:100%!important;align-self:stretch!important}}
+footer .big{font-family:'EB Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:.03em!important}
+/* Boutons Waze / Google Maps plus petits */
+section.evs .btns a{padding-top:clamp(7px,1vh,11px)!important;padding-bottom:clamp(7px,1vh,11px)!important;font-size:clamp(11px,.95vw,14px)!important}
+@media (max-width:820px){section.evs .btns a,section.evs.hp .btns a{padding-top:12px!important;padding-bottom:12px!important;font-size:12px!important}}
 </style>
 </head>
 <body>
@@ -802,8 +814,8 @@ footer .row .mid{text-align:right!important}
 <section class="evs tan" id="ev-henne" data-bg="#c5b59e" data-logo="clair">
   <div class="evs-in rev">
     <div class="info c rv">
-      <div class="k">Barbara &amp; John</div>
-      <p class="it">vous convient à leur henné</p>
+      <p class="it it1">Barbara <span class="amp">&amp;</span> John</p>
+      <p class="it it2">vous convient à leur henné</p>
       <p class="d">Mercredi 23 juin 2027<br>de 12h30 à 18h</p>
       <p class="a"><span class="a1">Villa Djunah, Juan-les-Pins</span><br>1&#8288; boulevard Charles Guillaumont<br>06&#8288;160 Juan-les-Pins</p>
       <div class="btns">
@@ -861,7 +873,7 @@ footer .row .mid{text-align:right!important}
           <h3>Où dormir</h3>
           <p><b>Mandelieu-la-Napoule</b>, près de Playa Chica, où auront lieu la houppa et la soirée.</p>
           <p><b>Cannes</b>, une autre option pour votre séjour.</p>
-          <p><b>Juan-les-Pins</b>, près de la Villa Djunah, où aura lieu le henné.</p>
+          <p><b>Juan-les-Pins</b>, près de la Villa Djunah, <span style="white-space:nowrap">où aura lieu le henné.</span></p>
         </div>
         <hr class="ip-hr">
         <div class="ip-b rv">
@@ -920,7 +932,7 @@ footer .row .mid{text-align:right!important}
   </div>
 </footer>
 
-<audio id="bgm" src="../media/musique-v2.mp3" preload="auto" playsinline></audio>
+<audio id="bgm" src="../media/musique-v4.mp3" preload="auto" playsinline></audio>
 <button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 
 <script>
