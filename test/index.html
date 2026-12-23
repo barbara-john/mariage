@@ -743,6 +743,8 @@ footer .big{font-family:'EB Garamond',Georgia,serif!important;font-weight:500!im
 /* Boutons Waze / Google Maps plus petits */
 section.evs .btns a{padding-top:clamp(7px,1vh,11px)!important;padding-bottom:clamp(7px,1vh,11px)!important;font-size:clamp(11px,.95vw,14px)!important}
 @media (max-width:820px){section.evs .btns a,section.evs.hp .btns a{padding-top:12px!important;padding-bottom:12px!important;font-size:12px!important}}
+.ip2 h3{font-weight:600!important;font-size:clamp(21px,min(2.2vw,4.4vh),38px)!important}
+@media (max-width:820px){.ip2 h3{font-size:22px!important}}
 </style>
 </head>
 <body>
@@ -936,6 +938,13 @@ section.evs .btns a{padding-top:clamp(7px,1vh,11px)!important;padding-bottom:cla
 <button class="mz" id="mz" type="button" hidden aria-label="Mettre la musique en pause"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
 
 <script>
+// Rechargement : toujours revenir à l'accueil avec la vidéo
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+window.scrollTo(0, 0);
+addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
+addEventListener('pageshow', e => { if (e.persisted) window.scrollTo(0, 0); });
+addEventListener('hashchange', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} });
 (function () {
   // En-tête : transparent sur la photo, clair ensuite
   const top = document.getElementById('top'), hero = document.getElementById('accueil');
