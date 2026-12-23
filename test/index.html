@@ -275,6 +275,45 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   .evs-in.rev .big{order:-2}.evs-in.rev .sep{order:-1}
   .evs .btns a{letter-spacing:.14em;white-space:nowrap;padding:13px 10px;font-size:12px}
 }
+/* Page houppa */
+.evs.hp{align-items:center;padding-top:calc(64px + clamp(10px,3vh,34px));padding-bottom:clamp(56px,8vh,80px)}
+.hp-in{width:100%;max-width:1220px;margin:0 auto;text-align:center;font-family:'EB Garamond',Georgia,serif}
+.hp-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.hp .fam{font-size:clamp(15px,min(1.45vw,3vh),22px);line-height:1.5;letter-spacing:.02em}
+.hp .fam.l{text-align:left}.hp .fam.r{text-align:right}
+.bsd3{display:block;font-size:.9em;margin-bottom:.3em}
+.hp .mid{margin:0;font:400 clamp(34px,min(4.4vw,8.5vh),68px)/1 'Young Serif',Georgia,serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.hp .it{margin:clamp(10px,2.6vh,28px) auto 0;font-style:italic;font-size:clamp(16px,min(1.6vw,3.3vh),25px);line-height:1.35;max-width:1000px}
+.hp .noms{margin-top:clamp(10px,2.4vh,26px)}
+.hp .nm{font:500 clamp(24px,min(2.5vw,5.4vh),40px)/1.1 'EB Garamond',serif;letter-spacing:.18em;text-transform:uppercase;padding-left:.18em}
+.hp .nm span{margin:0 .2em}
+.hp .heb{display:flex;justify-content:center;gap:clamp(110px,13vw,200px);margin-top:4px;font-size:clamp(16px,min(1.65vw,3.2vh),26px)}
+.hp .cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:clamp(12px,2.6vh,28px);font-size:clamp(17px,min(1.75vw,3.6vh),27px);line-height:1.45;letter-spacing:.02em}
+.hp .hb{font-size:1em}
+.hp .memo2{margin-top:clamp(12px,2.6vh,28px)}
+.hp .it+.it{margin-top:clamp(6px,1.6vh,16px)}
+.hp .btns{justify-content:center;margin-top:clamp(12px,2.6vh,26px)}
+.hp .btns a{min-width:clamp(130px,11vw,190px);padding:clamp(9px,1.3vh,14px) 18px}
+@media (max-width:820px){
+  .hp-top{grid-template-columns:1fr 1fr;gap:10px 16px}
+  .hp .mid{grid-column:1/-1;order:-1;font-size:clamp(36px,11vw,50px);margin-bottom:8px}
+  .hp .fam{font-size:13.5px}
+  .hp .cols2{grid-template-columns:1fr;gap:12px}
+  .hp .heb{gap:70px}
+  .hp .nm{font-size:22px;letter-spacing:.14em}
+}
+.hp .fam{display:block!important;margin:0!important;font-family:'EB Garamond',Georgia,serif!important;text-transform:none!important;color:var(--ink)!important;letter-spacing:.02em!important;font-size:clamp(14px,min(1.4vw,2.8vh),21px)!important;line-height:1.45!important}
+.hp .mid{font-size:clamp(30px,min(4.2vw,7.5vh),64px)}
+.hp .it{font-size:clamp(15px,min(1.55vw,3vh),24px);margin-top:clamp(8px,2vh,26px)}
+.hp .nm{font-size:clamp(22px,min(2.4vw,4.8vh),38px)}
+.hp .cols2{font-size:clamp(15px,min(1.7vw,3.2vh),26px);margin-top:clamp(8px,2vh,26px);line-height:1.4}
+.hp .noms{margin-top:clamp(8px,2vh,24px)}
+.hp .memo2{margin-top:clamp(8px,2vh,26px)}
+.hp .it+.it{margin-top:clamp(4px,1.2vh,14px)}
+.hp .btns{margin-top:clamp(8px,2.2vh,24px)}
+.hp .btns a{padding:clamp(7px,1.1vh,13px) 18px;font-size:clamp(12px,1.1vw,16px)}
+@media (min-width:821px){.evs.hp{padding-top:calc(64px + clamp(6px,2.4vh,30px));padding-bottom:clamp(44px,7vh,76px)}}
+@media (max-width:820px){.hp .fam{font-size:13.5px!important}.hp .heb{gap:70px}}
 </style>
 </head>
 <body>
@@ -301,7 +340,6 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   <video class="bg" src="../media/hero-v5.mp4" poster="../media/hero-v5.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="bsd">בס״ד</div>
   <div class="in">
-    <div class="mono">On se marie</div>
     <h1>Barbara <span class="et">&amp;</span> John</h1>
     <div class="mono sub">23 &amp; 24 juin 2027 — Côte d’Azur</div>
     <button class="enter" id="enter" type="button">Voir l’invitation</button>
@@ -358,28 +396,31 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
   <a class="down" href="#ev-houppa" aria-label="Aller à la houppa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
 </section>
 
-<section class="prog" id="programme">
-  <div class="wrap">
-    <article class="ev rv" id="ev-houppa">
-      <div class="txt">
-        <div class="mono">/ 03 — Mandelieu-la-Napoule</div>
-        <h3>Houppa <em>&amp; soirée</em></h3>
-        <div class="fam">
-          <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
-          <div>Mme Jeanette Levy<br>Viviane et Khammous Mimoun</div>
-        </div>
-        <p class="det">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants, Barbara<span class="heb">טניה</span>&amp; John<span class="heb">שמעון</span>.</p>
-        <p class="det">Jeudi 24 juin 2027 · 17h00 · 19 Sivan 5787 <span class="heb">י״ט בסיוון תשפ״ז</span></p>
-        <p class="adr">Sur la plage Playa Chica — 10&#8288;0 avenue du Général de Gaulle, 06&#8288;210 Mandelieu-la-Napoule</p>
-        <p class="memo">Une tendre pensée pour nos grands-parents disparus, qui seront toujours présents dans nos cœurs. La cérémonie sera suivie du dîner et de la soirée.</p>
-        <div class="links">
-          <a href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze ↗</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps ↗</a>
-        </div>
-      </div>
-      <div class="pic"><img src="../media/toast.webp" alt="Barbara et John trinquent au coucher du soleil" loading="lazy"></div>
-    </article>
+<section class="evs hp" id="ev-houppa" data-bg="#ede7dd">
+  <div class="hp-in">
+    <div class="hp-top rv">
+      <div class="fam l">Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
+      <h2 class="mid">La houppa</h2>
+      <div class="fam r"><span class="bsd3">בס״ד</span>Mme Jeanette Levy<br>Viviane et Khammous Mimoun</div>
+    </div>
+    <p class="it rv">ont la joie de vous faire part du mariage de leurs petits-enfants et enfants</p>
+    <div class="noms rv">
+      <div class="nm">Barbara <span>&amp;</span> John</div>
+      <div class="heb"><span>טניה</span><span>שמעון</span></div>
+    </div>
+    <p class="it rv">et seront honorés de votre présence à la cérémonie religieuse qui sera célébrée</p>
+    <div class="cols2 rv">
+      <div>le jeudi 24 juin 2027 à 17h00<br>19 Sivan 5787<br><span class="hb">י״ט בסיוון תשפ״ז</span></div>
+      <div>Sur la plage Playa Chica<br>10&#8288;0 avenue du Général de Gaulle<br>06&#8288;210 Mandelieu-la-Napoule</div>
+    </div>
+    <p class="it memo2 rv">Une tendre pensée pour nos grands-parents disparus, qui seront toujours présents dans nos cœurs.</p>
+    <p class="it rv">La cérémonie sera suivie du dîner et de la soirée.</p>
+    <div class="btns rv">
+      <a href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps</a>
+    </div>
   </div>
+  <a class="down" href="#infos" aria-label="Aller aux infos pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
 </section>
 
 <section class="infos" id="infos">
