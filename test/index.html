@@ -449,6 +449,19 @@ footer .row .mid{text-align:center}footer .row a{justify-self:end;color:inherit}
 .hp-top .fam.l{grid-area:l}.hp-top .fam.r{grid-area:r}
 .hp-top .bsd3{position:absolute;top:0;right:0;display:block!important;margin:0!important}
 @media (max-width:820px){.hp-top{gap:0 14px!important}.hp-top .mid{margin-bottom:12px!important}.hp-top .bsd3{top:-22px}.hp .fam{font-size:12.5px!important;white-space:nowrap}}
+/* Menu plein écran */
+.nav{padding:0 clamp(20px,3.4vw,56px) clamp(20px,4vh,46px)!important;background:#ede7dd!important;color:var(--ink)}
+.nav-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:clamp(84px,15vh,150px);flex:none}
+.nav .close{justify-self:start;align-self:center!important;padding:8px 0!important;font:500 clamp(12px,1.05vw,15px) 'EB Garamond',Georgia,serif!important;letter-spacing:.12em!important;color:var(--ink)}
+.nav .close span{font-size:1.35em;margin-left:.3em;vertical-align:-.08em}
+.nav-logo img{display:block;height:clamp(52px,9vh,84px);width:auto}
+.nav ul{margin:0!important;flex:1;display:flex;flex-direction:column}
+.nav li{flex:1;display:flex;border-top:1px solid rgba(30,28,26,.35)!important}
+.nav li:last-child{border-bottom:1px solid rgba(30,28,26,.35)!important}
+.nav li a{flex:1;display:flex!important;justify-content:space-between;align-items:center!important;padding:clamp(8px,1.6vh,18px) clamp(4px,.8vw,14px)!important;font:400 clamp(26px,min(3.4vw,6.4vh),56px)/1 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.nav li a .d{font:500 clamp(12px,1.2vw,18px) 'EB Garamond',Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+.nav li a:hover .t{font-style:italic}
+@media (max-width:820px){.nav-h{height:78px}.nav-logo img{height:46px}.nav li a{font-size:clamp(22px,7vw,32px)!important}}
 </style>
 </head>
 <body>
@@ -460,14 +473,18 @@ footer .row .mid{text-align:center}footer .row a{justify-self:end;color:inherit}
 </header>
 
 <nav class="nav" id="nav" aria-label="Menu">
-  <button class="close" id="closeNav" type="button">Fermer ✕</button>
+  <div class="nav-h">
+    <button class="close" id="closeNav" type="button">Fermer <span aria-hidden="true">×</span></button>
+    <a class="nav-logo" href="#accueil" aria-label="Accueil"><img src="../media/logo-noir.png" alt=""></a>
+    <span></span>
+  </div>
   <ul>
-    <li><a href="#accueil">Accueil <span class="mono">00</span></a></li>
-    <li><a href="#ev-mairie">La mairie <span class="mono">8 juin</span></a></li>
-    <li><a href="#ev-henne">Le henné <span class="mono">23 juin</span></a></li>
-    <li><a href="#ev-houppa">Houppa &amp; soirée <span class="mono">24 juin</span></a></li>
-    <li><a href="#infos">Infos pratiques <span class="mono">→</span></a></li>
-    <li><a href="#reponse">Répondre <span class="mono">RSVP</span></a></li>
+    <li><a href="#accueil"><span class="t">Accueil</span></a></li>
+    <li><a href="#ev-mairie"><span class="t">La mairie</span><span class="d">8 juin</span></a></li>
+    <li><a href="#ev-henne"><span class="t">Le henné</span><span class="d">23 juin</span></a></li>
+    <li><a href="#ev-houppa"><span class="t">Houppa &amp; soirée</span><span class="d">24 juin</span></a></li>
+    <li><a href="#infos"><span class="t">Infos pratiques</span></a></li>
+    <li><a href="#reponse"><span class="t">Répondre</span><span class="d">RSVP</span></a></li>
   </ul>
 </nav>
 
