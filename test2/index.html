@@ -938,6 +938,39 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   .vh-foot{padding-right:76px}
   .vh-foot .vh-mono:last-child{display:none}
 }
+
+/* ===== test2 : écran vidéo habillé au style du site officiel ===== */
+.vh-caps{font-family:'Josefin Sans',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.24em;font-weight:400;font-size:clamp(12px,1.1vw,15px)}
+.vh-top{grid-template-columns:auto 1fr auto!important;height:84px!important;padding-left:clamp(20px,4vw,64px)!important;padding-right:clamp(20px,4vw,64px)!important}
+.vh-logo{height:58px;width:auto;justify-self:start;filter:drop-shadow(0 1px 8px rgba(0,0,0,.25))}
+.vh-nav{grid-column:3;display:flex;align-items:center;gap:44px}
+.vh-nav button{background:none;border:0;color:#fbf1e1;font:400 16px 'Jost',system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;padding:0}
+.vh-nav button:hover{color:#f0c46a}
+.vh-nav .vh-pill{border:1.5px solid #fbf1e1;border-radius:999px;padding:10px 26px}
+.vh-nav .vh-pill:hover{background:#fbf1e1;color:#795044}
+.vh-menu{display:none!important;grid-column:3;justify-self:end;background:none;border:1.5px solid #fbf1e1;border-radius:999px;color:#fbf1e1;font:400 12px 'Josefin Sans',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 18px 9px;cursor:pointer}
+.vh-bsd{top:calc(100px + env(safe-area-inset-top,0px))!important;color:#fbf1e1}
+.vh-script{font-family:'Pinyon Script',cursive;font-size:clamp(44px,5.4vw,84px);line-height:1.1;color:#f0c46a;text-shadow:0 1px 16px rgba(0,0,0,.3)}
+.vh-in h1{font:300 clamp(30px,4.6vw,80px)/1.1 'Josefin Sans',system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;margin:10px 0 0!important;padding-left:.14em;color:#fbf1e1;white-space:nowrap;text-shadow:0 1px 18px rgba(0,0,0,.3)}
+.vh-in h1 .et{display:inline!important;font:italic 500 .8em/1 'Cormorant Garamond',Georgia,serif!important;letter-spacing:0;color:#f0c46a;margin:0 .3em}
+.vh-sub{margin-top:clamp(14px,2.4vh,24px)!important;font-size:clamp(13px,1.25vw,18px)!important;color:#fbf1e1}
+.vh-enter{margin-top:clamp(24px,4.4vh,40px)!important;background:#c4421c!important;color:#fff!important;border:0!important;border-radius:40px;padding:14px 34px!important;font:400 13px 'Josefin Sans',system-ui,sans-serif!important;letter-spacing:.24em!important;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.vh-enter:hover{background:#795044!important}
+.vh-foot .vh-caps{color:#fbf1e1;font-size:clamp(11px,1vw,14px);letter-spacing:.2em}
+@media (max-width:859px){
+  .vh-nav{display:none}
+  .vh-menu{display:block!important}
+  .vh-top{height:64px!important}
+  .vh-logo{height:44px}
+  .vh-bsd{top:calc(76px + env(safe-area-inset-top,0px))!important}
+}
+@media (max-width:640px){
+  .vh-script{font-size:46px}
+  .vh-in h1{font-size:clamp(24px,7vw,32px)!important}
+  .vh-foot .vh-caps:last-child{display:none}
+}
+.vh-enter{background:#fbf1e1!important;color:#795044!important}
+.vh-enter:hover{background:#f0c46a!important;color:#4e2e20!important}
 </style>
 </head>
 <body>
@@ -980,18 +1013,23 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   <img class="env-vid" id="hvImg" alt="" aria-hidden="true" hidden>
   <div class="env-shade" aria-hidden="true"></div>
   <div class="vh-top">
-    <button class="vh-menu" id="vhMenu" type="button"><i></i><span>Menu</span></button>
-    <button class="vh-cta" id="vhRep" type="button">Répondre</button>
+    <img class="vh-logo" src="../media/logo-clair.png" alt="Barbara &amp; John">
+    <nav class="vh-nav" aria-label="Navigation">
+      <button type="button" data-go="ev-mairie">Le programme</button>
+      <button type="button" data-go="infos">Infos pratiques</button>
+      <button type="button" class="vh-pill" data-go="reponse">Confirmer ma présence</button>
+    </nav>
+    <button class="vh-menu" id="vhMenu" type="button">Menu</button>
   </div>
   <div class="vh-bsd">בס״ד</div>
   <div class="vh-in">
-    <h1>Barbara <span class="et">&amp;</span> John</h1>
-    <div class="vh-mono vh-sub">23 &amp; 24 juin 2027 — Côte d’Azur</div>
+    <h1>Barbara<span class="et">&amp;</span>John</h1>
+    <div class="vh-caps vh-sub">23 &amp; 24 juin 2027 · Côte d’Azur</div>
     <button class="vh-enter" id="openEnv" type="button">Voir l’invitation</button>
   </div>
   <div class="vh-foot">
-    <div class="vh-mono" id="vhCd">J-000</div>
-    <div class="vh-mono">Mandelieu · Juan-les-Pins</div>
+    <div class="vh-caps" id="vhCd">J-000</div>
+    <div class="vh-caps">Mandelieu · Juan-les-Pins</div>
   </div>
   <!-- compte à rebours d'origine (caché) pour le script -->
   <div hidden><b id="cd-j"></b><b id="cd-h"></b><b id="cd-m"></b><b id="cd-s"></b></div>
@@ -1249,7 +1287,7 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 
   const EVENTS = [
     { id: 'mairie',  titre: 'La mairie',       sous: 'Mardi 8 juin · 14h30 · Mairie du 16e, Paris' },
-    { id: 'henne',   titre: 'Le henné',        sous: 'Mercredi 23 juin · Villa Djunah, Juan-les-Pins' },
+    { id: 'henne',   titre: 'Le henné',        sous: 'Mercredi 23 juin · 12h30 · Villa Djunah, Juan-les-Pins' },
     { id: 'mariage', titre: 'Houppa-Soirée', sous: 'Jeudi 24 juin · 17h00 · Playa Chica, Mandelieu' }
   ];
   let etat = {};
@@ -1506,7 +1544,7 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   tic(); setInterval(tic, 30000);
   const ouvrir = () => document.getElementById('openEnv').click();
   document.getElementById('vhMenu').addEventListener('click', () => { ouvrir(); setTimeout(() => document.getElementById('openMenu').click(), 900); });
-  document.getElementById('vhRep').addEventListener('click', () => { ouvrir(); setTimeout(() => { const r = document.getElementById('reponse'); if (r) r.scrollIntoView({ behavior: 'smooth' }); }, 900); });
+  document.querySelectorAll('.vh-nav [data-go]').forEach(bt => bt.addEventListener('click', () => { ouvrir(); setTimeout(() => { const r = document.getElementById(bt.dataset.go); if (r) r.scrollIntoView({ behavior: 'smooth' }); }, 900); }));
 })();
 </script>
 </body>
