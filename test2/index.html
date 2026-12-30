@@ -1154,7 +1154,7 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
    REFONTE MOBILE (≤ 859px uniquement) — la version ordinateur n'est pas touchée
    ===================================================================== */
 @media (max-width:859px){
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:clip}
   body{--hh:54px}
 
   /* --- En-tête --- */
@@ -1293,6 +1293,19 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   body #done .calwhen{font-size:9.5px!important;letter-spacing:.08em!important}
   body #done .callinks{font-size:9.5px!important;letter-spacing:.08em!important}
   body #done #again{letter-spacing:.12em!important;padding:11px 14px 9px!important}
+}
+/* Mobile : une seule couleur par écran (en-tête fixe + sections pleine hauteur + aimantation) */
+@media (max-width:859px){
+  html{scroll-snap-type:y mandatory}
+  body .top{position:sticky!important;top:0!important}
+  body{--vis:100svh;--full:100lvh;--barre:calc(100lvh - 100svh)}
+  body .hero{scroll-snap-align:start;min-height:calc(var(--vis) - var(--hh) - 56px)!important;height:calc(var(--vis) - var(--hh) - 56px);padding-bottom:0!important;overflow:visible}
+  body .hero .photoframe img{max-height:calc(var(--vis) - var(--hh) - 56px - 380px)!important;min-height:150px}
+  body .hero .chev{margin-top:clamp(4px,1.4svh,12px)!important}
+  body .evpage,body .evpage.hp,body #infos{scroll-snap-align:start;min-height:calc(var(--full) - var(--hh))!important}
+  body .evpage>.wrap,body #infos>.wrap{min-height:calc(var(--full) - var(--hh))!important;padding-bottom:calc(var(--barre) + 8px)!important}
+  body #reponse{scroll-snap-align:start}
+  body footer{scroll-snap-align:end}
 }
 </style>
 </head>
