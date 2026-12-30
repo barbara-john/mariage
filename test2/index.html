@@ -975,6 +975,110 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 .vh-bsd{top:calc(28px + env(safe-area-inset-top,0px))!important}
 :root{--hero-bg:#fffcf8}
 .hero{background:var(--hero-bg)!important}
+
+/* ===== Pages événements : composition faire-part en 2 colonnes ===== */
+.evpage .spark{display:none!important}
+.evcard.ev2{box-shadow:none!important;border-radius:0!important;outline:1px solid var(--lin2)!important;outline-offset:-14px!important;height:auto!important;display:grid!important;align-items:center}
+.ev2 .ev-l .kicker{color:var(--olive);margin:0!important}
+.ev2 .ev-t{margin:.12em 0 0;font:500 clamp(48px,6.4vw,124px)/.92 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;text-transform:uppercase;color:var(--evc)}
+.ev2 .ev-sep{background:var(--lin2)}
+.ev2 .ev-r{text-align:center}
+.ev2 .ev-r>*:first-child{margin-top:0}
+@media (min-width:860px){
+  .evpage .evcard.ev2{width:min(1500px,calc(100vw - 2*clamp(40px,5vw,100px)))!important;max-width:none;margin-left:auto;margin-right:auto;box-sizing:border-box;grid-template-columns:minmax(0,1fr) 1px minmax(0,1.15fr);column-gap:clamp(40px,5vw,100px);padding:clamp(36px,7vh,90px) clamp(48px,6vw,130px)!important;min-height:min(calc(100vh - 84px - 110px),760px)}
+  .ev2 .ev-l{text-align:left}
+  .ev2 .ev-sep{align-self:stretch;width:1px;margin:clamp(10px,3vh,40px) 0}
+  .ev2 .ev-t{font-size:clamp(56px,min(7vw,15vh),140px)}
+  .ev2 .ev-t{word-spacing:100vw}
+  .hp .evcard.ev2 .ev-t{font-size:clamp(52px,min(6.2vw,13vh),124px)}
+  .evpage>.wrap{display:flex;flex-direction:column;align-items:center}
+}
+@media (max-width:859px){
+  .evpage .evcard.ev2{grid-template-columns:1fr;row-gap:clamp(14px,2.6svh,26px);padding:clamp(34px,5svh,52px) 22px clamp(26px,4svh,40px)!important}
+  .ev2 .ev-l{text-align:center}
+  .ev2 .ev-t{font-size:clamp(44px,12.5vw,58px)}
+  .ev2 .ev-sep{height:1px;width:100%;margin:0}
+  .ev2 .go{flex-wrap:nowrap!important}
+}
+/* ev2 : réglages typographiques */
+.ev2 .ev-r .parents{position:static!important;margin:0 0 clamp(10px,2vh,18px)!important;gap:28px;justify-content:center!important}
+.ev2 .ev-r .parents div{text-align:center!important;padding-top:0!important}
+.ev2 .ev-r .evnames{margin:0 0 4px!important}
+@media (min-width:860px){
+  .ev2 .ev-l .kicker{font-size:clamp(12px,1vw,15px);letter-spacing:.32em}
+  .ev2 .ev-r .evnames{font-size:clamp(26px,2.4vw,40px)!important}
+  .ev2 .ev-r .script{font-size:clamp(36px,3.4vw,58px)!important;margin:2px 0 6px!important}
+  .ev2 .ev-r .l{font-size:clamp(20px,1.8vw,30px)!important}
+  .ev2 .ev-r .l.small{font-size:clamp(14px,1.15vw,19px)!important}
+  .ev2 .ev-r .orn{margin:clamp(10px,2vh,20px) auto!important}
+  .ev2 .ev-r .go{margin-top:clamp(16px,3vh,30px)!important;gap:12px}
+  .ev2 .ev-r .pill{font-size:clamp(11px,.9vw,14px)!important;padding:clamp(9px,1.3vh,14px) clamp(18px,1.8vw,30px) clamp(7px,1.1vh,12px)!important}
+  /* houppa : contenu plus dense, tailles un peu réduites */
+  .hp .ev2 .ev-r .parents{font-size:clamp(12px,.95vw,15px)!important;line-height:1.6!important}
+  .hp .ev2 .ev-r .l{font-size:clamp(16px,1.35vw,22px)!important}
+  .hp .ev2 .ev-r .l.small{font-size:clamp(12px,.95vw,15px)!important}
+  .hp .ev2 .ev-r .evnames2{margin:clamp(8px,1.6vh,16px) 0 2px!important}
+  .hp .ev2 .ev-r .evnames2 .n{font-size:clamp(22px,2vw,32px)!important}
+  .hp .ev2 .ev-r .memo{font-size:clamp(12px,.95vw,15px)!important;margin:clamp(8px,1.6vh,14px) auto 0!important}
+  .hp .ev2 .ev-r .note{margin-top:6px!important}
+  .ev2 .bsd{top:26px!important;right:30px!important}
+}
+@media (max-width:859px){
+  .ev2 .ev-l .kicker{font-size:12px}
+  .ev2 .ev-r .evnames{font-size:clamp(24px,7vw,30px)!important}
+  .ev2 .ev-r .script{font-size:clamp(32px,9.4vw,40px)!important}
+  .ev2 .ev-r .l{font-size:clamp(20px,5.8vw,23px)!important}
+  .ev2 .ev-r .l.small{font-size:15px!important;margin-top:8px!important}
+  .ev2 .ev-r .orn{margin:14px auto!important}
+  .ev2 .ev-r .go{margin-top:22px!important}
+  .ev2 .ev-r .pill{padding:12px 20px 10px!important}
+  .hp .ev2 .ev-r .l{font-size:17px!important}
+  .hp .ev2 .ev-r .l.small{font-size:13px!important}
+  .hp .ev2 .ev-r .parents{font-size:12px!important;gap:14px}
+  .hp .evcard.ev2{row-gap:12px!important;padding-top:40px!important}
+  .ev2 .bsd{top:14px!important;right:18px!important}
+}
+@media (min-width:860px){.evpage>.wrap{padding-left:0!important;padding-right:0!important;margin:0 auto!important;max-width:none!important}}
+@media (min-width:860px) and (max-height:680px){
+  .hp .evcard.ev2{padding-top:22px!important;padding-bottom:18px!important}
+  .hp .ev2 .ev-r .parents{font-size:11.5px!important;line-height:1.45!important;margin-bottom:6px!important}
+  .hp .ev2 .ev-r .l{font-size:15px!important;line-height:1.25!important}
+  .hp .ev2 .ev-r .l.small{font-size:11.5px!important;margin-top:2px!important}
+  .hp .ev2 .ev-r .orn{margin:6px auto!important}
+  .hp .ev2 .ev-r .evnames2{margin:4px 0 0!important}
+  .hp .ev2 .ev-r .evnames2 .n{font-size:22px!important}
+  .hp .ev2 .ev-r .evnames2 .he{margin-top:2px!important;font-size:14px!important}
+  .hp .ev2 .ev-r .memo{margin-top:6px!important;font-size:11.5px!important}
+  .hp .ev2 .ev-r .go{margin-top:10px!important}
+  .hp .ev2 .ev-r .pill{padding:7px 16px 5px!important}
+}
+@media (max-width:859px){#ev-henne .ev2 .ev-r .script{font-size:min(36px,7.8vw)!important;white-space:nowrap}}
+/* ev2 v2 : d'après les maquettes */
+.ev2 .ev-r .script{font-family:'Cormorant Garamond',Georgia,serif!important;font-style:italic!important;font-weight:500!important;letter-spacing:0;line-height:1.1!important;color:var(--terra)}
+#ev-mairie .ev2 .ev-r p.l:nth-of-type(3),#ev-henne .ev2 .ev-r p.l:nth-of-type(3){font-style:normal}
+#ev-mairie .ev2 .ev-r p.l:nth-of-type(3) b,#ev-henne .ev2 .ev-r p.l:nth-of-type(3) b{font-weight:500}
+.hp .ev2 .ev-r .parents{justify-content:space-between!important;width:100%}
+.hp .ev2 .ev-r .parents div:first-child{text-align:left!important}
+.hp .ev2 .ev-r .parents div:last-child{text-align:right!important}
+.hp .ev2 .hp-info .l{font-style:normal!important}
+.hp .ev2 .hp-info .l b{font-weight:500}
+.hp .ev2 .memo{font-style:italic;font-family:'Cormorant Garamond',Georgia,serif}
+@media (min-width:860px){
+  .hp .ev2 .hp-info .l{font-size:clamp(20px,1.8vw,30px)!important}
+  .hp .evcard.ev2 .ev-t{font-size:clamp(60px,min(7vw,15vh),140px)}
+}
+@media (max-width:859px){
+  #ev-henne .ev2 .ev-r .script{white-space:normal!important;font-size:clamp(32px,9.4vw,40px)!important}
+  .hp .ev2 .hp-info .l{font-size:clamp(21px,6vw,25px)!important}
+  .hp .ev2 .ev-r .parents{font-size:12.5px!important}
+}
+@media (min-width:860px) and (max-height:680px){.hp .ev2 .hp-info .l{font-size:17px!important}}
+.ev2 .ev-r .script,.ev2 .ev-r .l{text-wrap:balance}
+@media (min-width:860px){
+  .hp .ev2 .hp-info{column-gap:clamp(20px,2.4vw,48px)!important}
+  .hp .ev2 .hp-info .l{font-size:clamp(17px,1.5vw,26px)!important;white-space:nowrap}
+}
+@media (min-width:860px){.hp .ev2 .ev-r .l{text-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1084,9 +1188,10 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 <!-- UNE PAGE PAR ÉVÉNEMENT -->
 <section class="evpage" id="ev-mairie" style="background:var(--terra)">
   <div class="wrap">
-    <div class="evcard">
-      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 48h40M12 48V24M44 48V24M20 48V28M28 48V28M36 48V28M8 24h40L28 10z"/><path d="M28 4v6M28 4l6 2-6 2"/></svg>
-      <div class="kicker">Cérémonie civile</div>
+    <div class="evcard ev2" style="--evc:var(--terra)">
+      <div class="ev-l"><div class="kicker">Cérémonie civile</div><h2 class="ev-t">La mairie</h2></div>
+      <div class="ev-sep" aria-hidden="true"></div>
+      <div class="ev-r">
       <div class="evnames">Barbara<span>&amp;</span>John</div>
       <div class="script">se diront oui !</div>
       <div class="orn"></div>
@@ -1098,6 +1203,8 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
         <a class="pill" href="https://waze.com/ul?q=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%20Paris&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie%20du%2016e%2071%20avenue%20Henri-Martin%2075016%20Paris" target="_blank" rel="noopener">Google Maps</a>
       </div>
+    
+      </div>
     </div>
     <a class="chev creme" href="#ev-henne" aria-label="Aller au henné"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
@@ -1105,9 +1212,10 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 
 <section class="evpage" id="ev-henne" style="background:var(--terra2)">
   <div class="wrap">
-    <div class="evcard">
-      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 50c-6-4-8-12-7-20 1-5 3-6 4-2l1 6V12c0-3 4-3 4 0v14V8c0-3 4-3 4 0v18V10c0-3 4-3 4 0v17V16c0-3 4-3 4 0v18c0 8-2 12-6 16z"/><circle cx="28" cy="38" r="3"/><path d="M24 30h8M22 44c2 1 8 1 10 0"/></svg>
-      <div class="kicker">Le henné</div>
+    <div class="evcard ev2" style="--evc:#bf8217">
+      <div class="ev-l"><h2 class="ev-t">Le henné</h2></div>
+      <div class="ev-sep" aria-hidden="true"></div>
+      <div class="ev-r">
       <div class="evnames">Barbara<span>&amp;</span>John</div>
       <div class="script">vous convient à leur henné</div>
       <div class="orn"></div>
@@ -1119,6 +1227,8 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
         <a class="pill" href="https://waze.com/ul?q=Villa%20Djunah%201%20Boulevard%20Charles%20Guillaumont%2006160%20Juan-les-Pins&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Villa%20Djunah%201%20Boulevard%20Charles%20Guillaumont%2006160%20Juan-les-Pins" target="_blank" rel="noopener">Google Maps</a>
       </div>
+    
+      </div>
     </div>
     <a class="chev brun" href="#ev-houppa" aria-label="Aller à la houppa et à la soirée"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
@@ -1126,10 +1236,11 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 
 <section class="evpage hp" id="ev-houppa" style="background:var(--bordeaux)">
   <div class="wrap">
-    <div class="evcard">
+    <div class="evcard ev2" style="--evc:var(--bordeaux)">
       <div class="bsd">בס״ד</div>
-      <svg class="ic big" aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 50V20M44 50V20"/><path d="M8 20c8-8 32-8 40 0"/><path d="M8 20h40"/><path d="M14 20c0 8 4 12 6 14M42 20c0 8-4 12-6 14"/><circle cx="28" cy="12" r="2"/></svg>
-      <div class="kicker">Houppa</div>
+      <div class="ev-l"><h2 class="ev-t">La houppa</h2></div>
+      <div class="ev-sep" aria-hidden="true"></div>
+      <div class="ev-r">
       <div class="parents">
         <div>Mme Monique Dray<br>Mme Elisabeth Journo<br>Sophie et Maurice Dray</div>
         <div>Mme Jeanette Levy<br>Viviane et Khammous Mimoun</div>
@@ -1153,6 +1264,8 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
       <div class="go">
         <a class="pill" href="https://waze.com/ul?q=Playa%20Chica%20Mandelieu-la-Napoule&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
         <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Playa%20Chica%20100%20avenue%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%20Mandelieu-la-Napoule" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    
       </div>
     </div>
     <a class="chev creme" href="#infos" aria-label="Aller aux infos pratiques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
