@@ -1307,6 +1307,29 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   body #reponse{scroll-snap-align:start}
   body footer{scroll-snap-align:end}
 }
+/* Mobile v3 : cadre visible fixe, queue de couleur sous la barre Safari, flèches alignées */
+@media (max-width:859px){
+  body{--F:calc(100svh - var(--hh))}
+  body .evpage,body .evpage.hp,body #infos{min-height:calc(100lvh - var(--hh) + 160px)!important;display:block!important;padding:0!important}
+  body .evpage>.wrap,body #infos>.wrap{min-height:var(--F)!important;height:auto!important;padding:14px 16px 0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;box-sizing:border-box}
+  body .evpage>.wrap>.chev,body #infos>.wrap>.chev{margin:auto auto 0!important;height:52px!important;flex:none}
+  body #ev-mairie .evcard.ev2,body #ev-henne .evcard.ev2,body #infos .evcard.ev2.icard{height:auto!important;min-height:calc(var(--F) - 14px - 52px - 10px)!important;max-height:none!important}
+  body #infos .evcard.ev2.icard{display:flex!important;flex-direction:column!important;justify-content:center}
+  body #ev-houppa .evcard.ev2{min-height:calc(var(--F) - 14px - 52px - 10px)!important}
+  body #ev-mairie .ev2 .ev-r,body #ev-henne .ev2 .ev-r{justify-content:flex-start}
+  body #ev-mairie .evcard.ev2,body #ev-henne .evcard.ev2{padding-top:clamp(34px,6svh,56px)!important;padding-bottom:clamp(30px,5svh,48px)!important}
+  body #ev-mairie .ev2 .ev-r .orn,body #ev-henne .ev2 .ev-r .orn{margin:clamp(14px,3svh,26px) auto!important}
+  body #ev-mairie .ev2 .ev-r p.l:nth-of-type(3),body #ev-henne .ev2 .ev-r p.l:nth-of-type(3){margin-top:clamp(10px,2.4svh,20px)!important}
+  body #ev-mairie .ev2 .ev-r .l.small,body #ev-henne .ev2 .ev-r .l.small{margin-top:clamp(10px,2.4svh,20px)!important}
+  /* houppa un peu plus compacte pour que la flèche reste à la même hauteur */
+  body #ev-houppa .evcard.ev2{padding-top:24px!important;padding-bottom:20px!important}
+  body #ev-houppa .ev2 .ev-sep{margin:10px 4px 12px!important}
+  body #ev-houppa .ev2 .ev-r .parents{margin-bottom:6px!important}
+  body #ev-houppa .ev2 .ev-r .orn{margin:8px auto!important}
+  body #ev-houppa .ev2 .hp-info .l{margin-top:6px!important}
+  body #ev-houppa .ev2 .ev-r .memo{margin-top:8px!important}
+  body #ev-houppa .ev2 .ev-r .go{margin-top:14px!important}
+}
 </style>
 </head>
 <body>
