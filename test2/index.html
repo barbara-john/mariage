@@ -1110,6 +1110,25 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 }
 @media (min-width:860px){.icard .ev-t{font-size:clamp(46px,min(5.2vw,12vh),104px)!important}}
 @media (max-width:859px){#infos .evcard.ev2.icard{padding:40px 32px 34px!important}}
+/* Houppa ordinateur : laisser la place à la flèche */
+@media (min-width:860px){
+  .evpage.hp>.wrap{min-height:calc(100vh - 84px);justify-content:center;padding:10px 0 4px!important;box-sizing:border-box}
+  .hp .evcard.ev2{min-height:0!important;max-height:calc(100vh - 84px - 64px);padding:clamp(16px,3.6vh,48px) clamp(44px,5.4vw,110px)!important}
+  .hp .ev2 .ev-r .parents{font-size:clamp(11px,min(.95vw,1.9vh),15px)!important;line-height:1.45!important;margin-bottom:clamp(4px,1.2vh,14px)!important}
+  .hp .ev2 .ev-r .l{font-size:clamp(14px,min(1.35vw,2.7vh),22px)!important;line-height:1.3!important;margin:clamp(2px,.6vh,6px) 0!important}
+  .hp .ev2 .hp-info .l{font-size:clamp(16px,min(1.5vw,3.1vh),26px)!important}
+  .hp .ev2 .ev-r .l.small{font-size:clamp(11px,min(.95vw,1.9vh),15px)!important;margin-top:2px!important}
+  .hp .ev2 .ev-r .evnames2{margin:clamp(4px,1vh,12px) 0 0!important}
+  .hp .ev2 .ev-r .evnames2 .n{font-size:clamp(20px,min(2vw,4.2vh),32px)!important}
+  .hp .ev2 .ev-r .evnames2 .he{font-size:clamp(13px,min(1.2vw,2.4vh),18px)!important;margin-top:2px!important}
+  .hp .ev2 .ev-r .orn{margin:clamp(4px,1vh,12px) auto!important}
+  .hp .ev2 .ev-r .memo{font-size:clamp(11px,min(.95vw,1.9vh),15px)!important;margin-top:clamp(4px,1vh,12px)!important}
+  .hp .ev2 .ev-r .note{margin-top:4px!important}
+  .hp .ev2 .ev-r .go{margin-top:clamp(8px,1.8vh,22px)!important}
+  .hp .ev2 .ev-r .pill{padding:clamp(6px,1.1vh,12px) clamp(16px,1.6vw,28px) clamp(5px,.9vh,10px)!important}
+  .hp .ev2 .ev-sep{margin:clamp(4px,1.6vh,24px) 0!important}
+  .evpage.hp>.wrap>.chev{margin-top:clamp(8px,1.6vh,16px)!important;display:block!important;position:relative;z-index:2}
+}
 </style>
 </head>
 <body>
