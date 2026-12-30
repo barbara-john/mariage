@@ -1114,6 +1114,37 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
   .hero>.wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;column-gap:clamp(24px,4vw,80px)!important;padding-left:0!important;padding-right:0!important}
   .hero{min-height:calc(100vh - 84px - 16px)!important}
 }
+/* ===== Infos pratiques : même composition que les événements ===== */
+#infos{min-height:calc(100svh - 63px);display:flex;align-items:center;padding-block:clamp(24px,5vh,60px)!important;box-sizing:border-box}
+#infos>.wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+.icard{background:var(--ivory)}
+.icard .ev-r{text-align:left!important}
+.icard .irow2+.irow2{border-top:1px solid var(--lin2);margin-top:clamp(14px,2.4vh,24px);padding-top:clamp(14px,2.4vh,24px)}
+.icard h3{margin:0 0 clamp(8px,1.6vh,16px);font:400 clamp(13px,1.05vw,17px) 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+.icard h3::before,.icard h3::after{display:none!important;content:none!important}
+.icard p{margin:0 0 clamp(6px,1.2vh,12px);font:400 clamp(15px,1.15vw,19px)/1.6 'Jost',sans-serif;color:var(--ink);text-align:left}
+.icard p:last-child{margin-bottom:0}
+.icard p b{color:var(--terra);font-weight:600}
+.icard p strong{color:var(--wood);font-weight:600}
+.icard .k{font-weight:600;color:var(--wood)}
+@media (min-width:860px){
+  #infos{min-height:calc(100vh - 84px)}
+  .icard .ev-t{font-size:clamp(56px,min(6.4vw,13vh),124px)!important;word-spacing:100vw}
+  .evpage .evcard.ev2.icard,#infos .evcard.ev2.icard{width:min(1500px,calc(100vw - 2*clamp(40px,5vw,100px)))!important;grid-template-columns:minmax(0,.8fr) 1px minmax(0,1.3fr)!important;column-gap:clamp(36px,4.4vw,90px);padding:clamp(30px,6vh,80px) clamp(44px,5.4vw,110px)!important;min-height:min(calc(100vh - 84px - 110px),760px)}
+  .icard .ev-r{max-width:72ch}
+}
+@media (max-width:859px){
+  #infos .evcard.ev2.icard{width:100%;box-sizing:border-box;grid-template-columns:1fr;row-gap:18px;padding:36px 22px 30px!important}
+  .icard .ev-t{font-size:clamp(44px,12.5vw,58px)!important;word-spacing:100vw;line-height:.95!important}
+  .icard p.it b{display:block;margin-bottom:2px}
+  .icard p.it .sp{display:none}
+  .icard p.it .t{display:block}
+  .icard p.it .t::first-letter{text-transform:uppercase}
+  .icard p{font-size:15.5px}
+  .icard h3{font-size:13px}
+}
+@media (min-width:860px){.icard .ev-t{font-size:clamp(46px,min(5.2vw,12vh),104px)!important}}
+@media (max-width:859px){#infos .evcard.ev2.icard{padding:40px 32px 34px!important}}
 </style>
 </head>
 <body>
@@ -1224,7 +1255,7 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 <section class="evpage" id="ev-mairie" style="background:var(--terra)">
   <div class="wrap">
     <div class="evcard ev2" style="--evc:var(--terra)">
-      <div class="ev-l"><div class="kicker">Cérémonie civile</div><h2 class="ev-t">La mairie</h2></div>
+      <div class="ev-l"><h2 class="ev-t">La mairie</h2></div>
       <div class="ev-sep" aria-hidden="true"></div>
       <div class="ev-r">
       <div class="evnames">Barbara<span>&amp;</span>John</div>
@@ -1310,19 +1341,26 @@ body.rep-done footer p{font-size:10.5px;margin-top:0}
 <!-- INFOS PRATIQUES -->
 <section class="band infos" id="infos" style="padding-block:44px">
   <div class="wrap">
-    <div class="htitle"><div class="hand">Infos pratiques</div></div>
-    <div class="info">
-      <div class="irow">
-        <h3>Où dormir</h3>
-        <p><b>Mandelieu-la-Napoule</b>, près de Playa Chica, où auront lieu la houppa et la soirée.</p><p><b>Cannes</b>, une autre option pour votre séjour.</p><p><b>Juan-les-Pins</b>, près de la Villa Djunah, où aura lieu le henné.</p>
-      </div>
-      <div class="irow">
-        <h3>Comment venir</h3>
-        <p><strong>En avion</strong> · Aéroport Nice Côte d’Azur<br><strong>En train</strong> · Gares d’Antibes ou de Cannes</p>
-      </div>
-      <div class="irow">
-        <h3>Sur place</h3>
-        <p><b>Le henné</b> : On vous retrouve dans le jardin oriental de la Villa Djunah. Pas de dress code particulier.</p><p><b>La houppa &amp; soirée</b> : On se retrouve sur la plage, <span class="k">les pieds dans le sable</span> le temps de la houppa. Prévoyez des <span class="k">sandales</span> ou des chaussures à <span class="k">talons larges</span>, et une <span class="k">petite veste</span> pour la soirée.</p>
+    <div class="evcard ev2 icard" style="--evc:var(--terra)">
+      <div class="ev-l"><h2 class="ev-t">Infos pratiques</h2></div>
+      <div class="ev-sep" aria-hidden="true"></div>
+      <div class="ev-r">
+        <div class="irow2">
+          <h3>Où dormir</h3>
+          <p class="it"><b>Mandelieu-la-Napoule</b><span class="sp">, </span><span class="t">près de Playa Chica, où auront lieu la houppa et la soirée.</span></p>
+          <p class="it"><b>Cannes</b><span class="sp">, </span><span class="t">une autre option pour votre séjour.</span></p>
+          <p class="it"><b>Juan-les-Pins</b><span class="sp">, </span><span class="t">près de la Villa Djunah, où aura lieu le henné.</span></p>
+        </div>
+        <div class="irow2">
+          <h3>Comment venir</h3>
+          <p class="tr"><strong>En avion</strong> · Aéroport Nice Côte d’Azur</p>
+          <p class="tr"><strong>En train</strong> · Gares d’Antibes ou de Cannes</p>
+        </div>
+        <div class="irow2">
+          <h3>Sur place</h3>
+          <p class="it"><b>Le henné</b><span class="sp"> : </span><span class="t">On vous retrouve dans le jardin oriental de la Villa Djunah. Pas de dress code particulier.</span></p>
+          <p class="it"><b>La houppa &amp; soirée</b><span class="sp"> : </span><span class="t">On se retrouve sur la plage, <span class="k">les pieds dans le sable</span> le temps de la houppa. Prévoyez des <span class="k">sandales</span> ou des chaussures à <span class="k">talons larges</span>, et une <span class="k">petite veste</span> pour la soirée.</span></p>
+        </div>
       </div>
     </div>
     <a class="chev brun" href="#reponse" aria-label="Aller au formulaire de réponse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
